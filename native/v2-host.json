@@ -1,0 +1,9 @@
+{
+  "hostLibrary": "InlayHost",
+  "hostGlobalId": "f9b3e265-46c1-4327-9b6b-e7f6ef09a582",
+  "backendLibrary": "Inlay",
+  "editorGuid": "0ad64872-4b1b-492f-b1e9-4b49c903536e",
+  "company": "DEMO",
+  "owner": "DEMOUSER",
+  "purpose": "Host-only candidate; does not install or replace the shared backend. Export target schema versions before producing an EFXJ import candidate."
+}

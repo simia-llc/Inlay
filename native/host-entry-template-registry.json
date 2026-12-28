@@ -1,0 +1,151 @@
+{
+  "contract": "inlay/native-editor-entry/1",
+  "active": "7e7e924b8583356d426164bd3597995e55e5cdc0573056495c547482acf56fca",
+  "templates": [
+    {
+      "id": "InlayHostEntry",
+      "digest": "7e7e924b8583356d426164bd3597995e55e5cdc0573056495c547482acf56fca",
+      "path": "native/host-entry-template-7e7e924b8583356d426164bd3597995e55e5cdc0573056495c547482acf56fca.json",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6"
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "ef02790679d83c653b029241c695cc8bf884a4f11715887dcd4e25924a0e5322",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6"
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "8434b5a2fa2d3ea74c2248af64b65e4283df6eae7176f53f9a9ed4b1a8ea920d",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6"
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "64feb6b66d2c594604741cdd33de40d810aaa00a9351ebe87aaac4d550e56faa",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6"
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "d51fd6b4c6fc753460b974dbb3f433e39a24fe6b97edb7f6b0a4f19f1ecfd036",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "22838acb7c27fd94695ff56a3a9f32e5ef226755d24ebd1560a7504e7e4c33a4",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "65e1a7c118a40c664c7f8187dd8e7af247f19586be13be6f8710deb1f111fd32",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "4b593af3cc251b8d0960f1e48a24f2f0332f887be2e6a8cc30005b819aa2715b",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "bf099170165eb01b27cb3ae6a0e4d93d5c7cd18fb1900be2bac8285396bf161d",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "d21ba656002577e817250c828a4d430e936bfe210821d9260c4d9b247cf7dc3a",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "59c12fa957fa759c8340634d2a05542fd7e20465621f56f010d21e23ee0f5820",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "b4c143cd5b48f006a3c4119db7ef35b46c6f873dd23e7c286de771b9a636eecc",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "e9e52024390e0e889a7a577fff5fcf63db6bcc6fd09d58ce6c686fe96c378fa7",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "0c366079a2072800c5f6332333b06a05d2f2d6637649a0ab7fb11255bc3558ec",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "49316b563c48ddfbcaacb304adbeed4d443a8de13e5a7e8a1dbce41183820364",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "ac74d1c8ef451092777af426702b6960028be30b89373c96440536539d2dabed",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "f3007ec539c5f8788e59a04e499f1a10d091cc6af2bc563d91be03867c94db75",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "42068d55d65c95b5a4847e56fac2cb24727441d9b89039fb78f9469e830bd1bc",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "dcacbf57ebe5b668dbc4e67da803466d7bee8c4ebab097f8b8a857a6b864df24",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "97fb15d07314bc9fedc17f38c4f5751f65d1f4025d2f8b29d06a6bdbf3513b47",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    },
+    {
+      "id": "InlayHostEntry",
+      "digest": "9306c8710e4c168c13c9726b54db8560f85418a4475ccb6e7ad17c41a884c68d",
+      "selector": "active",
+      "editorGuid": "c278d078-589f-4e26-a6c7-88f8d6bbeff6",
+      "retired": true
+    }
+  ],
+  "note": "Older templates are registered by digest only, so views and packages built from them are still recognised; their bytes are not part of this source copy."
+}

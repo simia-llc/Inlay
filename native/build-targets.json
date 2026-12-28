@@ -1,0 +1,23 @@
+{
+  "epicor-11.3.200-ef6": {
+    "packageVersion": "4.3.200",
+    "epicorVersion": "4.3.200",
+    "dataFramework": "ef6",
+    "additionalBackendAssemblies": ["Microsoft.CSharp.dll"],
+    "genxDataBinding": "runtime",
+    "metaFxCompanyOverride": false,
+    "qualification": "Compatibility family. Validate native compilation and runtime in the receiving environment."
+  },
+  "epicor-12.1-ef6": {
+    "packageVersion": "5.1.100",
+    "epicorVersion": "5.1.100",
+    "dataFramework": "ef6",
+    "qualification": "Compatibility family. Validate native compilation and runtime in the receiving environment."
+  },
+  "epicor-12.2-efcore": {
+    "packageVersion": "5.2.100",
+    "epicorVersion": "5.2.100",
+    "dataFramework": "efcore",
+    "qualification": "Compatibility family. Validate native compilation and runtime in the receiving environment."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schemas.developer.epicor.com/schemas/v3.0/layout.json",
+  "contentVersion": "3.0",
+  "imports": [],
+  "layout": {
+    "name": "ApplicationHostRuntime",
+    "guid": "9f7fddca-1523-4aa8-9bd1-1ad2bfdf18a2",
+    "namespace": "Ice.UIDbd.ApplicationHostRuntime",
+    "caption": "Application Host Runtime",
+    "viewType": "Dashboard",
+    "pageType": "Responsive",
+    "enableFullWidth": true,
+    "flexLayout": true,
+    "showHeroBar": false,
+    "navigation": {
+      "pageCaption": "",
+      "tabId": "",
+      "enable": false,
+      "parentPage": null,
+      "epBinding": "",
+      "dataSetId": ""
+    },
+    "components": [
+      {
+        "id": "runtimeStatus",
+        "sourceTypeId": "metafx-panel-card",
+        "parentId": null,
+        "model": {
+          "id": "runtimeStatus",
+          "guid": "2a88aa82-0c36-4cb6-a9a0-1a957399744c",
+          "title": "Application host runtime",
+          "expanded": true,
+          "bodyComponents": [],
+          "headerComponents": [],
+          "expandedHeaderComponents": []
+        }
+      },
+      {
+        "id": "runtimeStatusText",
+        "sourceTypeId": "erp-text-area",
+        "parentId": "runtimeStatus#bodyComponents",
+        "model": {
+          "id": "runtimeStatusText",
+          "guid": "f5d64517-4b3e-4c82-9c0c-6d52321471f8",
+          "labelText": "Startup status",
+          "epBinding": "Bridge.Status",
+          "readonly": true,
+          "rows": 3
+        }
+      },
+      {
+        "id": "runtimeRow",
+        "sourceTypeId": "metafx-div",
+        "parentId": null,
+        "model": { "id": "runtimeRow", "guid": "3b9e4dd1-6253-4ad3-a8e4-9bb0d03c3f02" }
+      },
+      {
+        "id": "runtimeColumn",
+        "sourceTypeId": "metafx-col",
+        "parentId": "runtimeRow",
+        "model": { "id": "runtimeColumn", "guid": "66a6500a-12b0-4224-97bb-7b7c1f0a37e4", "flexBasis": "100%" }
+      },
+      {
+        "id": "applicationHostWeb",
+        "sourceTypeId": "erp-website",
+        "parentId": "runtimeColumn",
+        "model": {
+          "id": "applicationHostWeb",
+          "guid": "5fe2d066-9a0a-42f5-9f1c-cde79b3417b1",
+          "widgetType": "erp-website",
+          "title": "",
+          "widgetHeight": 800,
+          "url": "about:blank",
+          "capabilities": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1612 @@
+{
+  "contract": "inlay/execute-split/1",
+  "note": "Cold operations moved out of Execute into Private Functions; operations apps call inside their own requests stay in Execute. Each region is the body between two dispatcher lines of the composed Execute; moveHelpers are cold-only helper declarations moved with them. Bindings: value = passed once, live = read through a getter, var = getter and setter.",
+  "functions": [
+    {
+      "function": "ExecuteLicence",
+      "prologue": "licence",
+      "moveHelpers": [],
+      "regions": [
+        {
+          "start": "    } else if(operation.StartsWith(\"licence.\",StringComparison.Ordinal)){\n",
+          "end": "    } else if(new[]{\"data.read\",\"data.update\",\"data.inspect\",\"data.reconcile\"}.Contains(operation)){"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteActivation",
+      "moveHelpers": [
+        "recordJobChange",
+        "progressWriteIntervalMs",
+        "requireNoUnfinished",
+        "recordActivity",
+        "queueJob",
+        "pruneFinishedJobs",
+        "runJob",
+        "scheduleOperation",
+        "bpmOperation",
+        "formerMenuHints",
+        "heldMenuHints",
+        "menuEntryReceipts",
+        "menuOperation",
+        "sameNativeRoute",
+        "nativeOperation",
+        "declares",
+        "isRollback",
+        "activationNeedsConfirmation",
+        "protectActiveBackends",
+        "recordScheduleAttention",
+        "appScheduledRunActive",
+        "preserveReports",
+        "planDigest",
+        "reviewingPlan",
+        "componentPlan",
+        "activationPlan",
+        "repairPlan",
+        "inspectVersion"
+      ],
+      "regions": [
+        {
+          "start": "    } else if (operation == \"inspect\") {\n",
+          "end": "    } else if (operation == \"catalog\") {"
+        },
+        {
+          "start": "    } else if (operation == \"activate.preview\") {\n",
+          "end": "    } else if (operation == \"repair.preview\") {"
+        },
+        {
+          "start": "    } else if (operation == \"repair.preview\") {\n",
+          "end": "    } else if (operation == \"repair\") {"
+        },
+        {
+          "start": "    } else if (operation == \"repair\") {\n",
+          "end": "    } else if (operation == \"disable.preview\") {"
+        },
+        {
+          "start": "    } else if (operation == \"disable.preview\") {\n",
+          "end": "    } else if (operation == \"activate\" || operation == \"disable\") {"
+        },
+        {
+          "start": "    } else if (operation == \"activate\" || operation == \"disable\") {\n",
+          "end": "    } else if (operation == \"activate.run\" || operation == \"repair.run\") {"
+        },
+        {
+          "start": "    } else if (operation == \"activate.run\" || operation == \"repair.run\") {\n",
+          "end": "    } else if (operation == \"delete.preview\" || operation == \"version.delete.preview\") {"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "accessEveryone",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "acquireVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, System.Data.DataSet>",
+          "mode": "value"
+        },
+        {
+          "name": "activationPlacement",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "adoptEntryRows",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "adoptRecreatedEntries",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "buildStartupIndex",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "candidateEntryReceipts",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "closePackageContexts",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "commitEntry",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "describeAppItems",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "disableEntries",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string>",
+          "mode": "value"
+        },
+        {
+          "name": "disablePlan",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "entryReceipts",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "findJob",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "inlineFinal",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "installationJobRetentionDays",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, int>",
+          "mode": "value"
+        },
+        {
+          "name": "jobDetailPrefix",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "loadJobs",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>>",
+          "mode": "value"
+        },
+        {
+          "name": "loadRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "packageCleanup",
+          "type": "Newtonsoft.Json.Linq.JArray",
+          "mode": "value"
+        },
+        {
+          "name": "packageKind",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "pendingProgress",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "pendingProgressJob",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "planEntry",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, string, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "progressWrittenAt",
+          "type": "System.DateTime",
+          "mode": "live"
+        },
+        {
+          "name": "readInstallationAgents",
+          "type": "System.Func<Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "readInstallationSettings",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "reconcileEntry",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "live"
+        },
+        {
+          "name": "refuseSharedComponentPins",
+          "type": "System.Action<string, Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JToken>",
+          "mode": "value"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "registryChange",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "var"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "registryId",
+          "type": "System.Guid",
+          "mode": "var"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "requireInstallationAgent",
+          "type": "System.Func<string>",
+          "mode": "value"
+        },
+        {
+          "name": "requiredResourcePlan",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "resourceActivationImpact",
+          "type": "System.Func<string, string, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "resourceDeclarations",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "resourceImpact",
+          "type": "System.Func<string, string, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "restoreEntry",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string, string>",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackBackends",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackNote",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "saveJobs",
+          "type": "System.Action<System.Guid, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "storeRemove",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "unchangedReportReceipts",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray, Newtonsoft.Json.Linq.JArray, System.Func<string, bool>, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "validateIdentity",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "UsePackageContext",
+          "type": "System.Func<System.Data.DataSet, (string Manifest, System.Func<string, byte[]> Read, System.Func<string, System.IO.Stream, System.Action<long>, long> Copy, System.Func<System.Data.DataSet> Close)>",
+          "mode": "function"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteDeletion",
+      "moveHelpers": [
+        "recordJobChange",
+        "progressWriteIntervalMs",
+        "requireNoUnfinished",
+        "recordActivity",
+        "queueJob",
+        "pruneFinishedJobs",
+        "runJob",
+        "deletingVersion",
+        "storeFiles",
+        "appUserStates",
+        "dataRemovalPlan",
+        "deletionPlan"
+      ],
+      "regions": [
+        {
+          "start": "    } else if (operation == \"delete.preview\" || operation == \"version.delete.preview\") {\n",
+          "end": "    } else if (operation == \"delete\" || operation == \"version.delete\") {"
+        },
+        {
+          "start": "    } else if (operation == \"delete\" || operation == \"version.delete\") {\n",
+          "end": "    } else if (operation == \"delete.run\" || operation == \"version.delete.run\") {"
+        },
+        {
+          "start": "    } else if (operation == \"delete.run\" || operation == \"version.delete.run\") {\n",
+          "end": "    } else if(operation==\"jobs.list\"){"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "acquireVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, System.Data.DataSet>",
+          "mode": "value"
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "closePackageContexts",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "disableEntries",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string>",
+          "mode": "value"
+        },
+        {
+          "name": "findJob",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "installationJobRetentionDays",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, int>",
+          "mode": "value"
+        },
+        {
+          "name": "jobDetailPrefix",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "loadJobs",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>>",
+          "mode": "value"
+        },
+        {
+          "name": "loadRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "packageCleanup",
+          "type": "Newtonsoft.Json.Linq.JArray",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "pendingProgress",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "pendingProgressJob",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "progressWrittenAt",
+          "type": "System.DateTime",
+          "mode": "live"
+        },
+        {
+          "name": "protectRequired",
+          "type": "System.Action<Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "readEntryMenu",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "readInstallationAgents",
+          "type": "System.Func<Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "readInstallationSettings",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "registryChange",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "var"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "registryId",
+          "type": "System.Guid",
+          "mode": "var"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "requireInstallationAgent",
+          "type": "System.Func<string>",
+          "mode": "value"
+        },
+        {
+          "name": "resourceImpact",
+          "type": "System.Func<string, string, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackBackends",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackNote",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "saveJobs",
+          "type": "System.Action<System.Guid, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "storeDelete",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "storeFind",
+          "type": "System.Func<string, System.Tuple<System.Guid, int>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeRemove",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "validateIdentity",
+          "type": "System.Action",
+          "mode": "value"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteInstall",
+      "moveHelpers": [
+        "recordJobChange",
+        "transferCleanupWarnings",
+        "progressWriteIntervalMs",
+        "requireNoUnfinished",
+        "recordActivity",
+        "queueJob",
+        "pruneFinishedJobs",
+        "runJob",
+        "installPackage"
+      ],
+      "regions": [
+        {
+          "start": "    } else if(operation==\"package.acquisitions.inspect\"||operation==\"package.acquisitions.close\") {\n",
+          "end": "    } else if(new[]{\"entry.preview\",\"entry.apply\",\"entry.reconcile\",\"entry.rollback\"}.Contains(operation)){"
+        },
+        {
+          "start": "    } else if (operation == \"package.startup.inspect\" || operation == \"package.startup.prepare\") {\n",
+          "end": "    } else if (operation == \"package.source.inspect\") {"
+        },
+        {
+          "start": "    } else if (operation == \"package.source.inspect\") {\n",
+          "end": "    } else if (operation == \"install\") {"
+        },
+        {
+          "start": "    } else if (operation == \"install\") {\n",
+          "end": "    } else if (operation == \"install.run\") {"
+        },
+        {
+          "start": "    } else if (operation == \"install.run\") {\n",
+          "end": "    } else if (operation == \"activate.preview\") {"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "acquireVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, System.Data.DataSet>",
+          "mode": "value"
+        },
+        {
+          "name": "acquisitionName",
+          "type": "System.Func<string, string>",
+          "mode": "value"
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "buildStartupIndex",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "checkLoadingBrand",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, bool, System.Func<string, byte[]>, bool, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "closePackageContexts",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "findJob",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "installationJobRetentionDays",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, int>",
+          "mode": "value"
+        },
+        {
+          "name": "jobDetailPrefix",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "jsonDepth",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, int>",
+          "mode": "value"
+        },
+        {
+          "name": "jsonDepthLimit",
+          "type": "int",
+          "mode": "value"
+        },
+        {
+          "name": "licRootKey",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "loadJobs",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>>",
+          "mode": "value"
+        },
+        {
+          "name": "loadRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "packageCleanup",
+          "type": "Newtonsoft.Json.Linq.JArray",
+          "mode": "value"
+        },
+        {
+          "name": "packageFailure",
+          "type": "System.Action<string, string>",
+          "mode": "value"
+        },
+        {
+          "name": "packageFerryCalls",
+          "type": "int",
+          "mode": "live"
+        },
+        {
+          "name": "packageFerryTimings",
+          "type": "System.Collections.Generic.List<System.Tuple<string, string, long, bool>>",
+          "mode": "value"
+        },
+        {
+          "name": "packageKind",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "pendingProgress",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "pendingProgressJob",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "progressWrittenAt",
+          "type": "System.DateTime",
+          "mode": "live"
+        },
+        {
+          "name": "readAcquisitionJournal",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "readInstallationAgents",
+          "type": "System.Func<Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "readInstallationSettings",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "refuseSharedComponentPins",
+          "type": "System.Action<string, Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JToken>",
+          "mode": "value"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "var"
+        },
+        {
+          "name": "registryChange",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "var"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "registryId",
+          "type": "System.Guid",
+          "mode": "var"
+        },
+        {
+          "name": "registryWriteStarted",
+          "type": "bool",
+          "mode": "live"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "requireInstallationAgent",
+          "type": "System.Func<string>",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackBackends",
+          "type": "System.Action",
+          "mode": "var"
+        },
+        {
+          "name": "rollbackNote",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "saveJobs",
+          "type": "System.Action<System.Guid, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "store",
+          "type": "System.Func<byte[], string, System.Guid>",
+          "mode": "value"
+        },
+        {
+          "name": "storeRemove",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "tileProblem",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "validateIdentity",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "verifiedSource",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, string, long?, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "writeAcquisitionJournal",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string>",
+          "mode": "value"
+        },
+        {
+          "name": "PackageFerry",
+          "type": "System.Func<string, string, Newtonsoft.Json.Linq.JObject, System.Data.DataSet>",
+          "mode": "function"
+        },
+        {
+          "name": "PackageFerryResult",
+          "type": "System.Func<System.Data.DataSet, Newtonsoft.Json.Linq.JObject>",
+          "mode": "function"
+        },
+        {
+          "name": "UsePackageContext",
+          "type": "System.Func<System.Data.DataSet, (string Manifest, System.Func<string, byte[]> Read, System.Func<string, System.IO.Stream, System.Action<long>, long> Copy, System.Func<System.Data.DataSet> Close)>",
+          "mode": "function"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteMaintenance",
+      "moveHelpers": [
+        "repairRegistryDepth",
+        "recordActivity",
+        "jobRecoveryPlan",
+        "scheduleOperation",
+        "bpmOperation",
+        "formerMenuHints",
+        "heldMenuHints",
+        "menuEntryReceipts",
+        "menuOperation",
+        "sameNativeRoute",
+        "nativeOperation",
+        "recordScheduleAttention",
+        "appScheduledRunActive"
+      ],
+      "regions": [
+        {
+          "start": "    } else if(new[]{\"entry.preview\",\"entry.apply\",\"entry.reconcile\",\"entry.rollback\"}.Contains(operation)){\n",
+          "end": "    } else if(operation==\"menu.preview\"||operation==\"menu.apply\"){"
+        },
+        {
+          "start": "    } else if(operation==\"menu.preview\"||operation==\"menu.apply\"){\n",
+          "end": "    } else if(operation==\"userstate\"){"
+        },
+        {
+          "start": "    } else if(operation==\"storage.secure.preview\"||operation==\"storage.secure\"){\n",
+          "end": "    } else if(operation==\"registry.depth.inspect\"){"
+        },
+        {
+          "start": "    } else if(operation==\"registry.depth.inspect\"){\n",
+          "end": "    } else if(operation==\"registry.depth.repair\"){"
+        },
+        {
+          "start": "    } else if(operation==\"registry.depth.repair\"){\n",
+          "end": "    } else if(operation==\"licence.status\"){"
+        },
+        {
+          "start": "    } else if(operation==\"backend.recovery.preview\"||operation==\"backend.recover\"){\n",
+          "end": "    } else if (operation == \"inspect\") {"
+        },
+        {
+          "start": "    } else if (operation == \"brand.site.put\") {\n",
+          "end": "    } else if (operation == \"package.startup.inspect\" || operation == \"package.startup.prepare\") {"
+        },
+        {
+          "start": "    } else if(operation==\"job.recovery.preview\"){\n",
+          "end": "    } else if(operation==\"job.recover\"){"
+        },
+        {
+          "start": "    } else if(operation==\"job.recover\"){\n",
+          "end": "    } else if (operation == \"activation.selection\") {"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "acquireVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, System.Data.DataSet>",
+          "mode": "value"
+        },
+        {
+          "name": "adoptEntryRows",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "adoptRecreatedEntries",
+          "type": "bool",
+          "mode": "live"
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "candidateEntryReceipts",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "catalogMenus",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "checkLoadingBrand",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, bool, System.Func<string, byte[]>, bool, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "commitEntry",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "findJob",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "jobDetailPrefix",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "jobsName",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "jsonDepth",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, int>",
+          "mode": "value"
+        },
+        {
+          "name": "jsonDepthLimit",
+          "type": "int",
+          "mode": "value"
+        },
+        {
+          "name": "loadJobs",
+          "type": "System.Func<System.Tuple<System.Guid, Newtonsoft.Json.Linq.JObject>>",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "nativeJobState",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "planEntry",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject, string, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "planMenuChange",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, string, Newtonsoft.Json.Linq.JToken, string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "reconcileEntry",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JObject>",
+          "mode": "live"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "registryChange",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject>",
+          "mode": "var"
+        },
+        {
+          "name": "registryDepth",
+          "type": "int",
+          "mode": "var"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "live"
+        },
+        {
+          "name": "registryName",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "registryRawBytes",
+          "type": "byte[]",
+          "mode": "live"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "restoreEntry",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string, string>",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "mode": "var"
+        },
+        {
+          "name": "saveJobs",
+          "type": "System.Action<System.Guid, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "storeAnchor",
+          "type": "System.Func<System.Guid, string, string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "storeContent",
+          "type": "System.Func<System.Guid, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "storeDelete",
+          "type": "System.Func<string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "storeFailure",
+          "type": "System.Func<string, System.Exception>",
+          "mode": "value"
+        },
+        {
+          "name": "storeFind",
+          "type": "System.Func<string, System.Tuple<System.Guid, int>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeList",
+          "type": "System.Func<string, System.Collections.Generic.List<System.Tuple<System.Guid, string, string, string>>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeLoad",
+          "type": "System.Func<string, string, System.Tuple<System.Guid, byte[], bool>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeMarkerName",
+          "type": "string",
+          "mode": "live"
+        },
+        {
+          "name": "storeMenuSetting",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject, string, Newtonsoft.Json.Linq.JToken>",
+          "mode": "value"
+        },
+        {
+          "name": "storeSave",
+          "type": "System.Func<string, byte[], System.Guid, System.Guid>",
+          "mode": "value"
+        },
+        {
+          "name": "storeSecured",
+          "type": "System.Func<bool>",
+          "mode": "value"
+        },
+        {
+          "name": "storeSecuredKnown",
+          "type": "bool?",
+          "mode": "var"
+        },
+        {
+          "name": "storeSha",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "storeTrustedCode",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "storeWritable",
+          "type": "System.Func<string>",
+          "mode": "value"
+        },
+        {
+          "name": "storeWrite",
+          "type": "System.Func<string, byte[], System.Guid>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "validateIdentity",
+          "type": "System.Action",
+          "mode": "value"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteTiles",
+      "moveHelpers": [],
+      "regions": [
+        {
+          "start": "    } else if(operation==\"tiles.home\"||operation==\"tiles.home.for\"||operation==\"tiles.home.put\"||operation==\"tiles.list\"||operation==\"tiles.open\"||operation==\"tiles.user.put\"||operation==\"tiles.site.put\"\n        ||operation==\"tiles.content\"||operation==\"tiles.content.put\"||operation==\"tiles.override.put\"||operation==\"tiles.edit\"){\n",
+          "end": "    } else if(operation.StartsWith(\"homelayout.\",StringComparison.Ordinal)){"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "accessItemReachable",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "acquireVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, System.Data.DataSet>",
+          "mode": "value"
+        },
+        {
+          "name": "admin",
+          "type": "bool",
+          "mode": "live"
+        },
+        {
+          "name": "appId",
+          "type": "string",
+          "mode": "live"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "checkApp",
+          "type": "System.Action<Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "describeAppItems",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "packageKind",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "live"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "resourceDeclarations",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "selectResourceVersion",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, bool, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "tileProblem",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "tileRefreshProblem",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "UsePackageContext",
+          "type": "System.Func<System.Data.DataSet, (string Manifest, System.Func<string, byte[]> Read, System.Func<string, System.IO.Stream, System.Action<long>, long> Copy, System.Func<System.Data.DataSet> Close)>",
+          "mode": "function"
+        }
+      ]
+    },
+    {
+      "function": "ExecuteHomeLayout",
+      "moveHelpers": [],
+      "regions": [
+        {
+          "start": "    } else if(operation.StartsWith(\"homelayout.\",StringComparison.Ordinal)){\n",
+          "end": "    } else if(operation==\"storage.secure.preview\"||operation==\"storage.secure\"){"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "accessItemReachable",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "apps",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "describeAppItems",
+          "type": "System.Func<Newtonsoft.Json.Linq.JObject, Newtonsoft.Json.Linq.JArray>",
+          "mode": "value"
+        },
+        {
+          "name": "hash",
+          "type": "System.Func<byte[], string>",
+          "mode": "value"
+        },
+        {
+          "name": "json",
+          "type": "System.Func<Newtonsoft.Json.Linq.JToken, string>",
+          "mode": "value"
+        },
+        {
+          "name": "mayHaveCommitted",
+          "type": "bool",
+          "mode": "var"
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "parseObject",
+          "type": "System.Func<string, Newtonsoft.Json.Linq.JObject>",
+          "mode": "value"
+        },
+        {
+          "name": "payload",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "value"
+        },
+        {
+          "name": "registry",
+          "type": "Newtonsoft.Json.Linq.JObject",
+          "mode": "live"
+        },
+        {
+          "name": "registryAmbiguous",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "registryHash",
+          "type": "string",
+          "mode": "live"
+        },
+        {
+          "name": "registryName",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "requireAdmin",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "result",
+          "type": "Newtonsoft.Json.Linq.JToken",
+          "mode": "var"
+        },
+        {
+          "name": "saveRegistry",
+          "type": "System.Action",
+          "mode": "value"
+        },
+        {
+          "name": "storeAnchor",
+          "type": "System.Func<System.Guid, string, string, bool>",
+          "mode": "value"
+        },
+        {
+          "name": "storeFailure",
+          "type": "System.Func<string, System.Exception>",
+          "mode": "value"
+        },
+        {
+          "name": "storeList",
+          "type": "System.Func<string, System.Collections.Generic.List<System.Tuple<System.Guid, string, string, string>>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeLoad",
+          "type": "System.Func<string, string, System.Tuple<System.Guid, byte[], bool>>",
+          "mode": "value"
+        },
+        {
+          "name": "storeRead",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "storeTrustedCode",
+          "type": "string",
+          "mode": "value"
+        },
+        {
+          "name": "storeTrustedContent",
+          "type": "System.Func<System.Guid, byte[]>",
+          "mode": "value"
+        },
+        {
+          "name": "storeWritable",
+          "type": "System.Func<string>",
+          "mode": "value"
+        },
+        {
+          "name": "storeWrite",
+          "type": "System.Func<string, byte[], System.Guid>",
+          "mode": "value"
+        },
+        {
+          "name": "utf8",
+          "type": "System.Func<string, byte[]>",
+          "mode": "value"
+        }
+      ]
+    }
+  ]
+}

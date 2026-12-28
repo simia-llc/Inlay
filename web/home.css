@@ -1,0 +1,562 @@
+.context{font-size:13px;color:var(--muted);margin:12px 0 0}
+.status-area{
+  margin-bottom:28px;
+  padding:12px 16px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface)
+}
+#status{font-size:14px;margin:0;color:var(--ink)}
+#status.error{color:var(--danger)}
+.workspace{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+.workspace:has(#installer[hidden]){grid-template-columns:1fr}
+.section-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}
+.section-heading p{font-size:14px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:20px;min-width:0}
+.card h3{overflow-wrap:anywhere}
+.card .muted{font-size:13px;margin:6px 0 18px}
+.card .actions{margin:0}
+.card details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.card details label{margin-top:14px}
+.card details .actions{margin-top:12px}
+.card .danger-link{color:var(--danger)}
+.card .confirm-delete{
+  margin-top:16px;
+  border:1px solid var(--danger);
+  background:var(--danger-bg);
+  padding:14px;
+  border-radius:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
+.confirm-delete p{font-size:13px;flex-basis:100%;margin:0}
+.confirm-delete input{margin:0}
+.danger{background:#a13030;color:#fff}
+.catalog .empty{
+  grid-column:1/-1;
+  padding:32px;
+  background:var(--surface);
+  border:1px dashed var(--line);
+  border-radius:12px
+}
+#installer>p.muted{font-size:14px}
+#installer label[for=package]{margin:22px 0 0}
+#package-help{margin:8px 0 18px}
+.package-options{border-top:1px solid var(--line);padding-top:16px;margin-bottom:20px}
+.package-options>p{margin:12px 0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.fields label:nth-child(3),.fields label:last-child{grid-column:1/-1}
+.upload-button{width:100%}
+.install-steps{list-style:none;counter-reset:step;padding:20px 0 0;margin:22px 0 16px;border-top:1px solid var(--line)}
+.install-steps li{
+  counter-increment:step;
+  display:grid;
+  grid-template-columns:26px 1fr;
+  gap:0 10px;
+  margin-bottom:14px;
+  font-size:13px
+}
+.install-steps li:before{
+  content:counter(step);
+  grid-row:span 2;
+  background:var(--subtle);
+  color:var(--accent);
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:700
+}
+.install-steps span{color:var(--muted)}
+.install-note{margin:0}
+.progress{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.progress .bar{
+  flex:1;
+  min-width:100px;
+  height:8px;
+  border-radius:6px;
+  background:var(--subtle);
+  overflow:hidden;
+  position:relative
+}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.progress.busy .bar i{width:35%;position:absolute;animation:inlay-busy 1.3s ease-in-out infinite}
+@keyframes inlay-busy{0%{left:-35%}100%{left:100%}}
+@media(prefers-reduced-motion:reduce){.progress.busy .bar i{animation:none;left:0;width:100%}}
+@media(max-width:1050px){
+  .cards{grid-template-columns:1fr}
+  .workspace{grid-template-columns:340px minmax(0,1fr);gap:20px}
+}
+@media(max-width:760px){
+  .workspace{grid-template-columns:1fr}
+  #installer{grid-row:1}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .cards{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .fields label{grid-column:1}
+  .section-heading{gap:8px}
+}
+dialog.confirm-delete{
+  width:min(680px,calc(100vw - 40px));
+  max-height:85vh;
+  overflow:auto;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:24px
+}
+dialog.confirm-delete::backdrop{background:#0009}
+dialog.confirm-delete h2{font-size:20px}
+dialog.confirm-delete h3{font-size:16px;margin-top:20px}
+dialog.confirm-delete li{overflow-wrap:anywhere;margin:6px 0}
+dialog.confirm-delete label{display:block;margin-top:20px}
+dialog.confirm-delete input{display:block;width:100%;margin:8px 0 18px}
+dialog.confirm-delete .actions{justify-content:flex-end}
+
+.activity{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.activity h2{font-size:18px;margin:0 0 10px}
+.activity-current{font-size:14px;font-weight:600;margin:0 0 6px}
+.activity-summary{font-size:14px;margin:12px 0;overflow-wrap:anywhere}
+.activity-log{
+  list-style:none;
+  padding:0;
+  margin:16px 0;
+  max-height:240px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:8px
+}
+.activity-log:has(details[open]){max-height:60vh}
+.activity-log li{
+  display:grid;
+  grid-template-columns:76px minmax(0,1fr);
+  gap:12px;
+  padding:9px 12px;
+  font-size:13px;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere
+}
+.activity-log li:last-child{border:0}
+.activity-log time{color:var(--muted);font-variant-numeric:tabular-nums}
+.activity-log [data-state=failed],.activity-log [data-state=warning]{color:var(--danger)}
+.activity-log [data-state=complete],.activity-log [data-state=reused],.activity-log [data-state=done]{
+  color:var(--accent)
+}
+.activity details{font-size:13px}
+.activity-lines{grid-column:2;min-width:0;margin-top:-6px}
+.activity-lines>summary{font-size:12px}
+.activity-lines-body{
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin-top:6px;
+  padding:8px;
+  background:var(--subtle);
+  border-radius:6px;
+  font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:var(--ink)
+}
+.activity pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  max-height:240px;
+  overflow:auto;
+  padding:12px;
+  background:var(--subtle);
+  border-radius:8px
+}
+@media(max-width:520px){.activity-log li{grid-template-columns:58px minmax(0,1fr);gap:8px}}
+
+/* Installer uses the available canvas; activity belongs to the application column. */
+main{max-width:none;padding:16px 16px 24px}
+header{margin-bottom:16px;gap:16px}
+.context{margin-top:6px}
+.workspace{grid-template-columns:320px minmax(0,1fr);gap:16px}
+.workspace-content{min-width:0}
+#installer{padding:16px;position:sticky;top:16px;align-self:start}
+.status-area{margin-bottom:16px;padding:12px}
+.section-heading{margin-bottom:12px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.card{padding:16px}
+#installer label[for=package]{margin-top:12px}
+#package-help{margin:6px 0 12px}
+.package-options{padding-top:12px;margin-bottom:12px}
+.install-steps{padding-top:12px;margin:16px 0 12px}
+.install-steps li{margin-bottom:10px}
+.activity{margin-top:12px;padding-top:12px}
+.activity-log{margin:12px 0}
+.catalog .empty{padding:20px}
+@media(max-width:760px){
+  main{padding:12px}
+  .workspace{grid-template-columns:1fr;gap:12px}
+  #installer{position:static;grid-row:1}
+  .status-area{margin-bottom:12px}
+  header{margin-bottom:12px}
+}
+.settings-dialog{
+  width:min(560px,calc(100vw - 32px));
+  max-height:85vh;
+  overflow:auto;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px
+}
+.settings-dialog::backdrop{background:#0009}
+.settings-dialog label{display:block;margin:12px 0}
+.settings-dialog input{display:block;margin-top:6px}
+.settings-dialog input[type=checkbox]{width:auto}
+.settings-dialog .actions{justify-content:flex-end;margin-top:16px}
+.help-dialog{width:min(680px,calc(100vw - 32px))}
+.help-dialog h3{margin:18px 0 6px;font-size:15px}
+.help-dialog p,.help-dialog li{line-height:1.5}
+.help-dialog ul{padding-left:20px}
+.settings-dialog pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  padding:12px;
+  background:var(--subtle);
+  border-radius:8px;
+  max-height:240px;
+  overflow:auto
+}
+.settings-dialog textarea{
+  width:100%;
+  font:13px/1.4 monospace;
+  background:var(--input-bg,var(--surface));
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:10px;
+  border-radius:8px
+}
+.about-facts{
+  display:grid;
+  grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr);
+  gap:8px 14px;
+  margin:12px 0 0;
+  font-size:14px
+}
+.about-facts dt{color:var(--muted)}
+.about-facts dd{margin:0;overflow-wrap:anywhere}
+.about-facts a{color:var(--accent)}
+.licence-dialog{width:min(720px,94vw)}
+.licence-dialog section{margin:14px 0}
+.licence-key{border:1px solid var(--line,#8884);border-radius:8px;padding:10px 12px;margin:10px 0}
+.licence-key .warning{margin:0 0 6px;font-weight:600;color:var(--warning,#b26b00)}
+.site-identity{
+  font-family:ui-monospace,monospace;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  user-select:all
+}
+.seat-editor{display:grid;gap:6px;flex:1 1 100%}
+.seat-editor textarea{font:inherit;width:100%;box-sizing:border-box}
+.inspection-dialog{width:min(760px,calc(100vw - 32px))}
+.inspection-check{padding:12px 0;border-top:1px solid var(--line)}
+.inspection-check h3{font-size:16px;margin:0 0 6px}
+.inspection-check p{margin:6px 0;font-size:14px}
+.inspection-check[data-state=attention] h3{color:var(--danger)}
+.inspection-check[data-state=added] h3{color:var(--accent)}
+/* An error next to its field (licence keys, the menu Name): styled as an error; the field is outlined too. */
+.field-error{color:var(--danger);font-weight:600;font-size:13px;margin:6px 0 0}[aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
+/* Package recovery: one record per section, its actions on one row. */
+.recovery-record .actions{margin-top:8px;justify-content:flex-start}.recovery-record[data-state=verified] h3{color:var(--ink)}
+/* The Loading screen preview's Details uses the preview's own colours, not the page's dialog panel. */
+.loading-brand-preview pre{background:transparent;padding:0;max-height:none;border-radius:0}
+.resource-references li{overflow-wrap:anywhere}
+.resources-section{margin-top:28px;font-size:inherit}
+.resources-section>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.resources-title{font-weight:600;font-size:16px}
+.resources-note{flex-basis:100%;font-size:13px}
+.resource-usage{overflow-wrap:anywhere}
+/* A flex summary loses the browser's disclosure triangle, so draw one. */
+.resources-section>summary{list-style:none}
+.resources-section>summary::-webkit-details-marker{display:none}
+.resources-section>summary::before{
+  content:'';
+  width:7px;
+  height:7px;
+  border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);
+  transform:rotate(-45deg);
+  transition:transform .15s;
+  margin:0 4px 0 2px
+}
+.resources-section[open]>summary::before{transform:rotate(45deg)}
+.resources-section>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.resources-section>summary::before{transition:none}}
+/* The usage line belongs to the version line above it. */
+.card .muted+.resource-usage{margin-top:-12px}
+/* Cards keep their own height, status pills, grouped version controls, list filter. */
+.cards{align-items:start}
+.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-title h3{margin:0;min-width:0}
+.card .muted{margin-bottom:4px}
+.card-meta{font-size:12px;color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere}
+.card .muted+.resource-usage{margin-top:0}
+.pill{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+  padding:3px 9px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:var(--subtle);
+  color:var(--muted);
+  white-space:nowrap
+}
+.pill[data-state=active]{color:var(--accent)}
+.pill[data-state=attention]{color:var(--danger);background:var(--danger-bg);border-color:var(--danger)}
+.schedule-attention{
+  margin:0 0 14px;
+  padding:10px 12px;
+  border:1px solid var(--danger);
+  border-radius:8px;
+  background:var(--danger-bg);
+  font-size:13px
+}
+.schedule-attention>div+div{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.schedule-attention-title{margin:0;font-weight:600;color:var(--danger)}
+.schedule-attention ul{margin:4px 0;padding-left:18px;overflow-wrap:anywhere}
+.schedule-attention .note{margin:4px 0 8px}
+.schedule-attention button{min-height:32px;padding:5px 10px;font-size:13px}
+.update-offer{
+  margin:0 0 14px;
+  padding:10px 12px;
+  border:1px solid var(--accent);
+  border-radius:8px;
+  font-size:13px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  justify-content:space-between
+}
+.update-offer p{margin:0;flex:1 1 220px;overflow-wrap:anywhere}
+.update-offer button{min-height:32px;padding:5px 10px;font-size:13px}
+.update-mark{color:var(--accent)}
+.diagnostics-text{width:100%;box-sizing:border-box;font:12px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;resize:vertical}
+.group-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:14px 0 6px
+}
+.card details .group-label+.actions{margin-top:0}
+.card details .note{margin:8px 0 0}
+.catalog-tools{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.catalog-tools input{width:min(260px,100%);margin:0;min-height:34px;padding:6px 10px}
+.refreshed-at{margin:-6px 0 10px}
+.catalog>.empty{margin-bottom:12px}
+#filter-empty:empty{display:none}
+.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0
+}
+.operations-dialog{width:min(760px,calc(100vw - 32px))}
+.filters{display:flex;flex-wrap:wrap;gap:0 12px}
+.filters label{flex:1 1 160px;margin:8px 0}
+.operation .card-title h3{font-size:16px}
+.operation p{margin:4px 0}
+.settings-dialog .operation .actions{margin-top:8px;justify-content:flex-start}
+.operation .pill{text-transform:capitalize}
+.job-identity{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.job-identity code{overflow-wrap:anywhere;color:var(--muted)}
+button.copy{min-height:30px;padding:4px 10px;font-size:12px}
+.dialog-actions{
+  position:sticky;
+  bottom:-20px;
+  background:var(--surface);
+  padding:12px 0 4px;
+  border-top:1px solid var(--line)
+}
+.inspection-counts{font-weight:600}
+@media(max-width:520px){.section-heading{flex-wrap:wrap}.catalog-tools{justify-content:flex-start;width:100%}.catalog-tools input{flex:1}}
+.schedule-review{
+  display:grid;
+  grid-template-columns:minmax(100px,1fr) minmax(0,2fr);
+  gap:6px 12px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px
+}
+.schedule-review dt{color:var(--muted)}
+.schedule-review dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:520px){.schedule-review{grid-template-columns:1fr}.schedule-review dd{margin-bottom:8px}}
+/* List view: Cards / List switch and a compact, sortable table, one row per app.
+   A hover tint and soft row lines derived from the accent and line
+   tokens, a header band on a second surface, the sorted column's arrow in the accent colour, a
+   toolbar-style switch (icon plus label, pressed state in the accent) and thin themed scrollbars. */
+:root{
+  --hover:color-mix(in srgb,var(--accent) 9%,transparent);
+  --line-soft:color-mix(in srgb,var(--line) 60%,var(--surface));
+  --surface-2:color-mix(in srgb,var(--subtle) 55%,var(--surface))
+}
+/* The heading's tools (view switch, filter, count) wrap below the title rather than squeezing the filter. */
+.section-heading{flex-wrap:wrap}.catalog-tools{flex-wrap:wrap;margin-left:auto}.catalog-tools input{flex:1 1 12em;min-width:12em}
+html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 35%,transparent) transparent}
+.view-switch{
+  display:inline-flex;
+  flex:none;
+  gap:2px;
+  padding:2px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--surface)
+}
+.view-switch button{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  border:1px solid transparent;
+  border-radius:4px;
+  min-height:30px;
+  padding:4px 10px;
+  font-size:13px;
+  background:transparent;
+  color:var(--muted)
+}
+.view-switch button:hover{background:var(--hover);color:var(--ink);filter:none}
+.view-switch svg{width:16px;height:16px;flex:none}
+.view-switch button[aria-pressed=true]{background:var(--hover);border-color:var(--line-soft);color:var(--accent)}
+/* The list sizes itself to its own column, not the window (the installer takes 320 px beside it), and
+   the frame scrolls sideways if the table is still wider, so row buttons are never cut off. */
+.app-list{min-width:0;container-type:inline-size}
+.app-table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.app-table{width:100%;border-collapse:collapse;font-size:13px}
+.app-table th,.app-table td{
+  padding:8px 12px;
+  text-align:left;
+  vertical-align:middle;
+  border-bottom:1px solid var(--line-soft)
+}
+.app-table thead th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--surface-2);
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:0
+}
+.app-table tbody tr:last-child>*{border-bottom:0}
+.app-table .sort{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:100%;
+  min-height:34px;
+  margin:0;
+  padding:6px 12px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:left
+}
+.app-table .sort:hover{background:var(--hover);color:var(--ink);filter:none}
+.app-table .sort:focus-visible{outline-offset:-3px}
+.app-table th[aria-sort]{color:var(--ink)}
+.sort-mark{font-size:9px;color:var(--accent)}
+.app-row>th{font-weight:600;min-width:9em;overflow-wrap:anywhere}
+.app-name{display:block;color:var(--ink)}
+.app-id{display:block;font-size:12px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.app-row td{font-variant-numeric:tabular-nums}
+.app-row td[data-key=lastChange]{min-width:8em}
+.app-row .nowrap{white-space:nowrap}
+.app-row .blank{color:var(--muted)}
+.app-row.expanded>*{border-bottom-color:transparent}
+.app-row:hover>*,.app-row.expanded>*{background:var(--hover)}
+.app-table .row-actions{width:1%;white-space:nowrap;text-align:right}
+.row-actions .actions{flex-wrap:nowrap;justify-content:flex-end;gap:6px}
+.row-actions button{min-height:32px;padding:5px 10px;font-size:13px}
+.details-toggle[aria-expanded=true]{background:var(--hover);border-color:var(--accent);color:var(--accent)}
+.app-detail>td{padding:0 12px 12px;background:var(--hover)}
+.card.in-row{padding:12px 0 0;border:0;border-top:1px dashed var(--line);border-radius:0;background:transparent}
+.card.in-row details{margin-top:12px}
+.card.in-row details label{max-width:480px}
+/* Medium list: stored versions and access menu step aside (Details shows both). The full
+   administrator table needs about 850 px at 13 px. */
+@container (max-width:900px){.app-table .optional{display:none}}
+/* Narrow list (its own width, so the installer column counts): each row stacks (name and status, then
+   version and last change, then its buttons) instead of scrolling sideways; the sort buttons wrap
+   above. Explicit ARIA roles keep the table semantics. 720 px: below it the administrator's seven
+   columns do not fit at 13 px. */
+@container (max-width:720px){.app-table,.app-table thead,.app-table tbody,.app-table tr{display:block}.app-table thead tr{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}.app-table thead th{display:block;border:0;position:static}.app-table thead .sort{padding:6px 10px;width:auto}.app-table .optional,.app-table thead .row-actions{display:none}
+.app-table .app-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:4px 12px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line)
+}
+.app-table .app-row>*{display:block;padding:0;border:0;background:none}
+.app-table .app-row>.optional{display:none}
+.app-row>th{min-width:0}
+.app-row>[data-key=status]{grid-column:2;grid-row:1;justify-self:end}
+.app-row>td[data-key=active],.app-row>td[data-key=lastChange]{grid-column:1/-1;white-space:normal}
+.app-row>td[data-label]::before{content:attr(data-label) ': ';color:var(--muted)}
+.app-row>td[data-key=active] .app-id{display:inline;margin-left:4px}
+.app-table .app-row>.row-actions{grid-column:1/-1;width:auto;text-align:left;margin-top:4px}
+.row-actions .actions{justify-content:flex-start}
+.app-table tbody tr:last-child{border-bottom:0}.app-row:hover,.app-row.expanded{background:var(--hover)}.app-table .app-detail,.app-table .app-detail>td{display:block}.app-detail>td{padding:0 12px 12px;border-bottom:1px solid var(--line)}}
+/* The chosen file's whole name under the file field; a next-step button beside the status line; a card's
+   "In progress" line; review lead lines and the collapsed Kinetic IDs of a review. */
+.chosen-file{margin:6px 0 0;overflow-wrap:anywhere}
+.chosen-file:empty{display:none}
+#status-action{margin-top:10px}
+.card-progress{margin:0 0 10px;color:var(--accent);font-weight:600}
+.card-progress:empty{display:none}
+.review-lead{font-weight:600;margin:6px 0}
+.review-ids{margin:6px 0 0;font-size:13px}
+.review-ids>summary{font-size:13px}
+.review-ids li{overflow-wrap:anywhere;color:var(--muted)}
+/* Loading screen preview choices: the pressed button of each group looks selected. */
+.loading-brand-dialog button[aria-pressed=true]{background:var(--hover);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+/* Applications > Menu: the edit dialog for an app's Kinetic menu item (web/menu-settings.mjs). */
+.menu-summary{margin:4px 0 8px;overflow-wrap:anywhere}
+.menu-fields{display:grid;gap:12px}
+.menu-field{border:1px solid var(--line);border-radius:8px;padding:10px 12px 4px;margin:0;min-width:0}
+.menu-field legend{font-size:13px;font-weight:600;padding:0 4px}
+.settings-dialog .menu-field label{margin:6px 0}
+.settings-dialog label.inline{display:flex;align-items:center;gap:8px;font-weight:400}
+.settings-dialog label.inline input{margin:0;min-height:0}
+.menu-default{color:var(--muted);font-size:13px}
+.menu-field .note{margin:0 0 8px}
+.menu-error{margin:12px 0 0;color:var(--danger)}
+.menu-review{margin-top:16px}
+.menu-compare{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:8px}
+.menu-compare th,.menu-compare td{
+  text-align:left;
+  padding:6px 8px;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere
+}
+.menu-compare thead th,.menu-compare tr:first-child th{color:var(--muted);font-weight:600}
+.menu-compare tr.changed td:last-child{color:var(--accent);font-weight:600}

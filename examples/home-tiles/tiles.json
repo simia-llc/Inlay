@@ -1,0 +1,84 @@
+[
+  {
+    "id": "menus-by-module",
+    "title": "Menus by module",
+    "description": "Chart, loaded when Home opens",
+    "size": { "width": 4, "height": 3, "minWidth": 2, "minHeight": 2 },
+    "view": { "kind": "chart", "type": "bar", "label": "Menu_Module", "summary": "count", "format": "integer" },
+    "data": { "source": "baq", "id": "zmenu" }
+  },
+  {
+    "id": "menu-count",
+    "title": "Menu items",
+    "description": "Number, refreshed every minute; opens Home Tiles",
+    "size": { "width": 2, "height": 2 },
+    "view": { "kind": "kpi", "summary": "count", "caption": "in this company", "format": "integer" },
+    "data": { "source": "baq", "id": "zmenu" },
+    "refresh": { "mode": "interval", "seconds": 60 },
+    "open": { "app": "inlay-home-tiles" }
+  },
+  {
+    "id": "visible-menus",
+    "title": "Visible menus",
+    "description": "List, loaded only when asked",
+    "size": { "width": 4, "height": 4, "minWidth": 3 },
+    "view": {
+      "kind": "list",
+      "columns": [
+        { "field": "MenuIDsVisibleToCompanyFunc_MenuID", "label": "Menu ID" },
+        { "field": "MenuIDsVisibleToCompanyFunc_MenuDesc", "label": "Name" }
+      ]
+    },
+    "data": { "source": "baq", "id": "zMenuIDsVisible" },
+    "refresh": { "mode": "manual" }
+  },
+  {
+    "id": "menu-types",
+    "title": "Menu option types",
+    "description": "A view of the app's own",
+    "size": { "width": 4, "height": 3 },
+    "view": { "kind": "custom", "module": "tiles/menu-types.js" },
+    "data": { "source": "baq", "id": "zmenu" }
+  },
+  {
+    "id": "menus-adaptive",
+    "title": "Menus at a glance",
+    "description": "A number with thresholds; a chart and a list join it as the tile grows",
+    "size": { "width": 6, "height": 4, "minWidth": 2, "minHeight": 2 },
+    "view": {
+      "kind": "adaptive",
+      "kpi": { "summary": "count", "caption": "menu items (warning below 100,000)", "format": "integer", "thresholds": { "better": "higher", "warning": 100000, "alarm": 10 } },
+      "chart": { "type": "bar", "label": "Menu_Module", "summary": "count", "format": "integer" },
+      "list": { "columns": [{ "field": "Menu_MenuID", "label": "Menu ID" }, { "field": "Menu_MenuDesc", "label": "Name" }] }
+    },
+    "data": { "source": "baq", "id": "zmenu" }
+  },
+  {
+    "id": "notice-board",
+    "title": "Notice board",
+    "description": "Values an administrator edits on Home",
+    "size": { "width": 4, "height": 3 },
+    "content": { "fields": {
+      "notices": { "type": "messages", "label": "Notices" },
+      "links": { "type": "links", "label": "Links" }
+    } },
+    "view": { "kind": "list", "columns": [{ "field": "notices", "label": "Notices" }, { "field": "links", "label": "Links" }] },
+    "data": { "source": "content" }
+  },
+  {
+    "id": "menus-chart",
+    "title": "Menus by module (charts provider)",
+    "description": "A view of the app's own drawn by the shared charts provider",
+    "size": { "width": 4, "height": 3 },
+    "view": { "kind": "custom", "module": "tiles/menus-chart.js", "providers": ["charts"] },
+    "data": { "source": "baq", "id": "zmenu" }
+  },
+  {
+    "id": "failing-query",
+    "title": "Failing query",
+    "description": "Names a query that does not exist, to show how a tile reports an error",
+    "size": { "width": 2, "height": 2 },
+    "view": { "kind": "kpi", "summary": "count" },
+    "data": { "source": "baq", "id": "ZZ-InlayTiles-Missing" }
+  }
+]

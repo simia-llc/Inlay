@@ -1,0 +1,11 @@
+{
+  "package": "tabulator-tables",
+  "version": "6.5.3",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/tabulator-tables/-/tabulator-tables-6.5.3.tgz",
+  "files": {
+    "tabulator.min.js": "ffac518cb793c672a2f0522b7fc80bf862234d96bb1e581c8aaf7f48f130eafa",
+    "tabulator.min.css": "405ae24218357d80df2a5f3addf138666d035f970dac4ebdb0265d0b5373efcb",
+    "LICENSE": "191a2ee554684e1064c897b432f0e1bc6dfa714ca045d3f6ea2cf692cbd398b7"
+  }
+}

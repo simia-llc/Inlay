@@ -1,0 +1,19 @@
+{
+  "assetId": "mascot-ape-donkey-chime-v5",
+  "fps": 24,
+  "frameCount": 242,
+  "frameWidth": 280,
+  "frameHeight": 280,
+  "columns": 22,
+  "duration": 10.083333333333334,
+  "atlas": {
+    "file": "mascot-v5-frames.webp",
+    "bytes": 1519862,
+    "sha256": "01760584c8f837b5197734ede4c1b27ad6deba4068f480350af6c5fd32f55af2"
+  },
+  "audio": {
+    "file": "mascot-v5-audio.m4a",
+    "bytes": 126125,
+    "sha256": "2da903e5369d29818670fc54f7373b17a2a31a7d386d424017fe9dd0da21415b"
+  }
+}

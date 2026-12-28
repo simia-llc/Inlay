@@ -1,0 +1,9 @@
+{
+  "environment": "TEMPLATE",
+  "company": "DEMO",
+  "tenant": "",
+  "owner": "DEMOUSER",
+  "packageVersion": "5.2.100",
+  "epicorVersion": "5.2.100",
+  "versionEvidence": "Template metadata only. Supply a fresh export for the selected target."
+}

@@ -1,0 +1,68 @@
+/* The header: whose page is arranged, History and About. */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+header .title{flex:1 1 420px;min-width:0}
+header .title h1{margin-bottom:4px}
+.arranging{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px;font-weight:600}
+#arranging-label{color:var(--muted);font-weight:600}
+.who{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-weight:600}
+#who-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#about-facts summary{display:none}
+#about-facts .inlay-about{margin:0}
+#about-facts dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+#about-facts dt{color:var(--muted)}
+#about-facts dd{margin:0;overflow-wrap:anywhere}
+/* The person banner. */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;border:1px solid var(--accent);border-left-width:4px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--surface,var(--subtle)))}
+.banner p{margin:0}
+.banner p + p{margin-top:4px}
+.banner-warn{color:var(--danger)}
+/* The Arranging menu. */
+.who-menu{max-width:min(520px,calc(100vw - 32px))}
+.who-menu h3{margin:16px 0 4px}
+.who-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:2px}
+.who-option{width:100%;text-align:left;background:none;color:var(--ink);border:1px solid transparent;border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}
+.who-option:hover,.who-option:focus-visible{border-color:var(--line);background:var(--subtle)}
+.who-option[aria-current=true]{border-color:var(--accent);font-weight:600}
+/* A person's app tiles: shown where Home draws them, not changed here. */
+#grid .tile.app{cursor:default}
+#grid .tile.app::after{display:none}
+#grid .tile.app .why{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:4px 8px;background:var(--surface,var(--subtle));color:var(--ink);font-size:12px;line-height:1.2;text-align:center}
+#grid .tile.app:hover .why,#grid .tile.app:focus .why{display:flex}
+#grid .tile.app:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* History. */
+.history{max-width:min(960px,calc(100vw - 32px))}
+.history section + section{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.history .list button{flex:none;white-space:nowrap}
+.people-warn{color:var(--danger)}
+#people-copy-error{margin:6px 0 0}
+.people-table{overflow-x:auto;margin-top:12px}
+.people-table table{width:100%;border-collapse:collapse;font-size:13px}
+/* Long names and descriptions wrap, so every column fits the dialog; the time stays on one line. */
+.people-table th,.people-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.people-table td:first-child,.people-table th{white-space:nowrap}
+.people-table th{color:var(--muted);font-weight:600}
+/* Tabs from another page or a file, Change layout and Publish. */
+.tabs-dialog,.assign-dialog,#publish-dialog{max-width:min(560px,calc(100vw - 32px))}
+.tabs-dialog fieldset,.assign-dialog fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:8px 12px}
+.tabs-dialog legend,.assign-dialog legend{color:var(--muted);font-weight:600;padding:0 4px}
+.tabs-pick,.assign-people{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto;display:grid;gap:2px}
+.tabs-pick li,.assign-people li{padding:0}
+.tabs-pick label,.assign-people label{margin:0;display:flex;align-items:center;gap:8px;padding:4px 2px;cursor:pointer}
+#tabs-source-area,#tabs-check-area{display:grid;gap:8px;margin-top:8px}
+#tabs-check{margin:4px 0 0}
+.assign-dialog .choice{display:flex;align-items:flex-start;gap:8px;margin:6px 0;cursor:pointer}
+/* The page's field style (full width, 40px tall) is for text fields, not ticks and choices. */
+.assign-dialog .choice input,.tabs-pick input,.assign-people input{display:inline-block;flex:none;width:auto;min-height:0;padding:0;margin:3px 0 0}
+#assign-layout-field,#publish-dialog label{display:grid;gap:4px;margin:8px 0}
+/* What a change will do, shown before it is made: who it affects and what they will see. */
+.preview{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--subtle)}
+.preview h3{margin:0 0 6px;font-size:14px}
+.preview p{margin:0}
+.preview p + p,.preview ul + p{margin-top:6px}
+.preview ul{margin:6px 0 0;padding:0 0 0 18px;max-height:200px;overflow:auto;overflow-wrap:anywhere}
+.preview li + li{margin-top:2px}
+.preview .preview-warn{color:var(--danger)}
+.preview button{margin-top:8px}
+#people-copy-dialog{max-width:min(560px,calc(100vw - 32px))}
+@media(max-width:720px){header .title{flex-basis:100%}.banner .actions{width:100%}}

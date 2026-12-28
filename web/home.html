@@ -1,0 +1,39 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Inlay Applications</title><!--THEME_INIT-->
+<!--STYLE--></head>
+<body><main><header><div><p class="eyebrow">INLAY / APPLICATIONS</p><h1>Applications</h1>
+<p class="intro">Open your apps, manage versions, and install new packages.</p>
+<p id="context" class="context">Connecting to Epicor…</p></div>
+<div class="header-actions"><button id="refresh" class="secondary">Refresh applications</button><button id="theme-toggle" class="secondary icon-button" type="button" aria-label="Switch to light theme" title="Switch to light theme"></button></div>
+</header>
+
+<div class="workspace"><section id="installer" class="panel" hidden aria-labelledby="install-title">
+<p class="eyebrow">ADD OR UPDATE</p><h2 id="install-title">Install an application</h2>
+<p class="muted">Upload an application ZIP, then activate its version from the app list.</p>
+<form id="install"><label for="package">Application ZIP</label><input id="package" type="file" accept=".zip,application/zip,application/x-zip-compressed" required aria-describedby="package-chosen package-help"><p id="package-chosen" class="note chosen-file" aria-live="polite"></p>
+<p id="package-help" class="note">Packages with a manifest include their app details automatically.</p>
+<details class="package-options"><summary>Package options</summary>
+<p class="note">App ID, version, name and entrypoint are only needed for ZIPs without a manifest. The access menu is a Kinetic menu whose security code the app's new menu items and records take; who can open the app follows its menu items. Leave it empty to use the one the package names, if any.</p>
+<div class="fields"><label>App ID<input id="appId" placeholder="my-app" maxlength="50"></label><label>Version<input id="revision" placeholder="1.0.0" maxlength="50"></label><label>Name<input id="name" placeholder="My application" maxlength="100"></label><label>Entrypoint<input id="entrypoint" value="index.html"></label><label>Access menu<input id="accessMenu" placeholder="Package default" maxlength="50"></label></div>
+</details>
+<button type="submit" class="upload-button">Validate and upload</button></form>
+<ol class="install-steps"><li><strong>Upload</strong><span>Validate and store the package.</span></li>
+<li><strong>Activate</strong><span>Install its components and enable the version.</span></li>
+<li><strong>Open</strong><span>Reopen the app to use the new version.</span></li></ol>
+<p class="note install-note">Install one application at a time. Apps already open keep their current version until reopened.</p>
+</section><div class="workspace-content"><div class="status-area">
+<p id="status" role="status" aria-live="polite">Connecting…</p><div id="progress" class="progress" hidden>
+<div class="bar" role="progressbar" aria-label="Progress"><i></i></div><small id="progressText"></small><button id="cancel" class="secondary" type="button" hidden>Cancel</button></div>
+<section id="activity" class="activity" hidden aria-label="Operation activity"></section></div>
+<section class="catalog" aria-labelledby="apps-title"><div class="section-heading"><div>
+<h2 id="apps-title" tabindex="-1">Your applications</h2>
+<p id="apps-note" class="muted">Open an app or manage its installed versions.</p></div><div class="catalog-tools">
+<div class="view-switch" role="group" aria-label="Show applications as"><button id="view-cards" class="secondary" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg>Cards</button><button id="view-list" class="secondary" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 4.5h17v15h-17z"/><path d="M3.5 8.5h17M3.5 12.2h17M3.5 15.9h17M9.5 4.5v15"/></svg>List</button></div><input id="app-filter" type="search" placeholder="Filter by name or app ID" aria-label="Filter applications and resources" autocomplete="off"><span id="app-count" class="badge"></span></div>
+</div><p id="refreshed-at" class="note refreshed-at"></p>
+<p id="filter-empty" class="empty" role="status" aria-live="polite"></p>
+<p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p><div id="apps" class="cards"></div>
+<details id="resources-section" class="resources-section" hidden>
+<summary><span class="resources-title">Resources</span> <span id="resource-count" class="badge"></span><span class="muted resources-note">Shared engines and add-ons that applications use. They are never opened directly.</span></summary>
+<div id="resources" class="cards"></div></details></section>
+</div></div>
+</main><!--APP--></body></html>

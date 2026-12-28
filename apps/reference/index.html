@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inlay Reference</title><!--THEME_INIT--><!--HOST_CSS--><!--PACKAGE_DATA--></head>
+<body><main><header><div><p class="eyebrow">INLAY / SAMPLE APP</p><h1>Inlay Reference</h1><p class="intro">Explore native workflows and test the bridge to your Epicor session.</p></div><div class="header-actions"><button id="theme-toggle" class="secondary icon-button" type="button" aria-label="Switch to light theme" title="Switch to light theme"></button><span id="connection" role="status">Connecting…</span></div></header>
+<nav id="groups" aria-label="Workflow categories"></nav>
+<details id="guide"><summary>Architecture, regions, native workflows, diagnostics and limits</summary><!--INLAY_GUIDE--></details>
+<section id="diagnostics" aria-label="Console capture"><h2>Console capture</h2><p>Choose a scope explicitly. Capture starts now, stays in this browser’s memory, and can include sensitive values. Export only after reviewing it.</p><label>Scope <select id="capture-scope"><option value="host-window">Host window</option><option value="hosted-app">Current hosted app</option></select></label><button id="capture-start">Start</button><button id="capture-stop" disabled>Stop</button><button id="capture-clear" class="secondary">Clear</button><button id="capture-export" class="secondary">Export JSON</button><p id="capture-status" role="status">Stopped</p><label>Filter <input id="capture-filter" placeholder="Search method or text"></label><pre id="capture-records"></pre></section>
+<section id="examples" aria-label="Native workflow examples"></section>
+<footer>Calls use your Epicor permissions. Demo defaults do not update business records. Advanced calls run exactly what you enter. Exported results may contain data you retrieved.</footer>
+<!--INLAY_ABOUT-->
+<button id="export" class="secondary">Export results</button><button id="home" class="secondary">Applications</button>
+</main><!--HOST_APP--></body></html>

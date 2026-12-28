@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Tiles</title><!--THEME_INIT--><!--HOST_CSS--><!--PACKAGE_DATA--></head>
+<body><main>
+<header><div class="title"><h1>Home Tiles</h1>
+<p class="arranging"><span id="arranging-label">Arranging:</span> <span id="who-fixed">My Home page</span><button id="who" class="secondary who" type="button" aria-haspopup="dialog" aria-expanded="false" aria-describedby="arranging-label" hidden><span id="who-name">My Home page</span> <span aria-hidden="true">&#9662;</span></button></p>
+<p class="intro" id="intro">Add, change, arrange and remove the tiles and tabs on your own Home page: the Kinetic tiles and the tiles of your apps.</p></div>
+<div class="header-actions"><button id="publish-open" class="secondary" type="button" hidden>Publish</button><button id="history-open" class="secondary" type="button" hidden>History</button><button id="about-open" class="link-button" type="button">About</button><button id="theme-toggle" class="secondary icon-button" type="button" aria-label="Switch to light theme"></button></div></header>
+<p id="status" role="status">Connecting...</p><button id="retry" type="button" hidden>Try again</button>
+<div id="editor" hidden>
+<div id="person-banner" class="banner" hidden><div><p><strong id="person-title"></strong> <span id="person-kept">The old page is kept so it can be put back.</span></p><p class="note" id="person-state"></p><p class="note banner-warn" id="person-blocked" hidden></p></div>
+<div class="actions"><button id="person-restore" class="secondary" type="button">Put back</button><button id="person-copy" class="secondary" type="button">Copy to another person</button><button id="person-layout" class="secondary" type="button">Change layout</button>
+<button id="layout-give" class="secondary" type="button" hidden>Give to people</button><button id="layout-code" class="secondary" type="button" hidden>Security code</button><button id="layout-unpublish" class="secondary" type="button" hidden>Unpublish</button></div></div>
+<div class="bar">
+<div class="actions"><span id="unsaved" class="unsaved" hidden>Unsaved changes</span><button id="step-undo" class="secondary" type="button" aria-keyshortcuts="Control+Z" disabled>Undo</button><button id="step-redo" class="secondary" type="button" aria-keyshortcuts="Control+Y Control+Shift+Z" disabled>Redo</button><button id="undo" class="secondary" type="button" disabled>Discard changes</button><button id="save" type="button" disabled>Save</button></div></div>
+<div class="columns" id="columns">
+<section class="panel" aria-labelledby="page-title"><h2 id="page-title">Page</h2>
+<div id="tabs-area"><div id="tabs" class="kt-tabs" role="tablist" aria-label="Home tabs"></div>
+<div class="kt-tab-tools"><button id="add-tab" class="secondary" type="button">Add tab</button><button id="edit-tab" class="secondary" type="button">Edit tab</button><button id="tab-left" class="secondary arrow" type="button" aria-label="Move tab left" title="Move tab left">&larr;</button><button id="tab-right" class="secondary arrow" type="button" aria-label="Move tab right" title="Move tab right">&rarr;</button><button id="remove-tab" class="secondary" type="button">Remove tab</button><button id="tabs-in" class="secondary" type="button">Add tabs from...</button><button id="tabs-out" class="secondary" type="button">Export tabs</button></div>
+<p class="note" id="readonly-note" hidden>Your Home page is a layout your administrator published, so its Kinetic tiles cannot be changed. You can still arrange your app tiles. <button id="copy-layout" class="secondary" type="button">Make my own copy</button></p>
+<p class="note" id="readonly-unknown" hidden>This page could not tell whether your Kinetic tiles can be changed, so they are shown read-only. You can still arrange your app tiles. Choose Try again to ask again.<span id="readonly-reason"></span> <button type="button" id="readonly-retry" class="link-button">Try again</button></p></div>
+<div class="grid-head"><div class="note" id="grid-hint"><p>Drag a tile to move it, or its lower right corner to size it.<span id="tab-hint" hidden> Drop an app tile on a tab's name to put it on that tab.</span> Select a tile to change or remove it.</p>
+<details class="keys"><summary>Keys</summary><p>The Delete key removes the selected tile. Arrow keys move the selected tile; Shift and an arrow change its size. Ctrl+Z undoes a change and Ctrl+Y redoes it.</p></details></div><button id="arrange" class="secondary" type="button" title="Packs the tiles on this tab from the top left, in reading order, each keeping its size">Arrange</button></div><p id="apps-held" class="note" hidden></p><p id="none" class="note">No tiles on this tab yet. Add one from App tiles or Kinetic tiles.</p><div id="board"><div id="grid"></div></div></section>
+<div class="side">
+<section class="panel" id="details" aria-labelledby="tile-title" hidden><h2 id="tile-title"></h2>
+<div class="fields" id="place-fields"><label>Column <input id="column" type="number" min="1" max="12"></label><label>Row <input id="row" type="number" min="1"></label><label>Width <input id="width" type="number" min="1" max="12"></label><label>Height <input id="height" type="number" min="1"></label></div>
+<label id="tab-field" hidden>Tab <select id="tile-tab"></select></label>
+<label id="refresh-field">Refresh <select id="refresh"><option value="">App setting</option><option value="load">When Home opens</option><option value="interval">At an interval</option><option value="manual">Manual</option></select></label>
+<label id="seconds-field" hidden>Seconds between refreshes <input id="seconds" type="number" min="1" max="2147483"></label>
+<label id="mode-field" hidden>Users <select id="mode"><option value="default">Can remove it (default)</option><option value="fixed">Cannot remove it (fixed)</option></select></label>
+<div id="query-field" hidden><label>Query for every user <input id="query" placeholder="The app's own query" autocomplete="off" spellcheck="false"></label>
+<p class="note">A BAQ ID, or <code>query:</code> and the ID of another of the app's queries. It must return every field the tile shows; that is checked now and on every read.</p>
+<div class="kt-tile-tools"><button id="query-save" class="secondary" type="button">Use this query</button><button id="query-reset" class="secondary" type="button">Use the app's query</button></div></div>
+<p id="fixed-note" class="note" hidden>Your administrator fixed this tile, so you can move it but not remove it.</p>
+<p id="edit-note" class="note" hidden></p>
+<div class="kt-tile-tools"><button id="edit-tile" class="secondary" type="button">Edit</button><button id="promote" class="secondary" type="button">Put on a tab of its own</button><button id="demote" class="secondary" type="button">Put back on a tab</button><button id="remove" class="secondary" type="button">Remove</button></div></section>
+<section class="panel" aria-labelledby="available-title"><h2 id="available-title">App tiles</h2><p id="person-apps-note" class="note" hidden></p><ul id="available" class="list"></ul><p id="all-placed" class="note" hidden></p></section>
+<section class="panel" id="kinetic-add" aria-labelledby="kinetic-title" hidden><h2 id="kinetic-title">Kinetic tiles</h2><p id="kinetic-blocked" class="note" hidden></p><ul id="kinetic-types" class="list"></ul></section>
+</div></div></div>
+<dialog id="who-menu" class="kt-dialog who-menu" aria-labelledby="who-menu-title"><h2 id="who-menu-title">Whose Home page to arrange</h2>
+<ul class="who-list"><li><button id="who-mine" class="who-option" type="button">My Home page</button></li></ul>
+<div id="who-people-area" hidden><label>Person <input id="who-find" type="search" autocomplete="off" spellcheck="false" placeholder="Name or user ID" aria-controls="who-people"></label>
+<p id="who-people-note" class="note" role="status"></p><ul id="who-people" class="who-list" aria-label="People"></ul></div>
+<div id="who-layouts-area" hidden><h3>Published layouts</h3><p class="note" id="who-layouts-note">Shown as people see them. A published layout is not changed in place.</p><ul id="who-layouts" class="who-list" aria-label="Published layouts"></ul></div>
+<div id="who-groups-area" hidden><h3>Security groups</h3><p class="note">The app tiles everyone in the group gets.</p><ul id="who-groups" class="who-list" aria-label="Security groups"></ul></div>
+<div class="kt-buttons"><button id="who-close" class="secondary" type="button">Cancel</button></div></dialog>
+<dialog id="history" class="kt-dialog history" aria-labelledby="history-title"><h2 id="history-title">History</h2>
+<section id="person-history-area" aria-labelledby="person-history-title" hidden><h3 id="person-history-title"></h3><p id="person-history-empty" class="note">No administrator has changed this page here.</p><ul id="person-history" class="list"></ul><button id="person-history-more" type="button" class="secondary" hidden>Show earlier changes</button></section>
+<section aria-labelledby="audit-title"><h3 id="audit-title">Every change made from this company</h3><p id="audit-empty" class="note" hidden>No changes yet.</p>
+<div class="people-table"><table><thead><tr><th scope="col">When</th><th scope="col">Person</th><th scope="col">Change</th><th scope="col">By</th><th scope="col">Outcome</th></tr></thead><tbody id="audit"></tbody></table></div><p id="audit-note" class="note" role="status"></p><button id="audit-more" type="button" class="secondary" hidden>Show earlier changes</button></section>
+<div class="kt-buttons"><button id="history-close" class="secondary" type="button">Close</button></div></dialog>
+<dialog id="people-copy-dialog" class="kt-dialog" aria-labelledby="people-copy-title"><h2 id="people-copy-title">Copy a Home page</h2>
+<p>The Home page of <strong id="people-copy-from"></strong> will replace the page of the person you choose. Their current page is kept and can be put back.</p>
+<label>Give the page to <select id="people-copy-to"></select></label>
+<div id="people-copy-preview" class="preview" role="status" hidden></div><p id="people-copy-error" class="kt-error" role="alert"></p>
+<div class="kt-buttons"><button id="people-copy-go" type="button">Review</button><button id="people-copy-cancel" class="secondary" type="button">Cancel</button></div></dialog>
+<dialog id="tabs-dialog" class="kt-dialog tabs-dialog" aria-labelledby="tabs-title"><h2 id="tabs-title"></h2>
+<div id="tabs-source-area"><label>From <select id="tabs-source"></select></label><label id="tabs-file-field">Tab file <input id="tabs-file" type="file" accept=".json,application/json"></label></div>
+<fieldset id="tabs-pick-area"><legend id="tabs-pick-legend">Tabs</legend><ul id="tabs-pick" class="list tabs-pick"></ul></fieldset>
+<div id="tabs-check-area" hidden><div id="tabs-picture"></div><p id="tabs-check-lead"></p><ul id="tabs-check" class="list"></ul></div>
+<p id="tabs-note" class="note" role="status"></p><p id="tabs-error" class="kt-error" role="alert"></p>
+<div class="kt-buttons"><button id="tabs-go" type="button"></button><button id="tabs-cancel" class="secondary" type="button">Cancel</button></div></dialog>
+<dialog id="assign-dialog" class="kt-dialog assign-dialog" aria-labelledby="assign-title"><h2 id="assign-title">Change people's layout</h2>
+<fieldset><legend>Give them</legend>
+<label class="choice"><input type="radio" name="assign-action" value="assign" checked> A published layout. They see it as published and can still make their own copy.</label>
+<label class="choice"><input type="radio" name="assign-action" value="copy"> A copy of a published layout as their own page, which they can change.</label>
+<label class="choice"><input type="radio" name="assign-action" value="reset"> The default layout again. Their own page is removed.</label></fieldset>
+<label id="assign-layout-field">Layout <select id="assign-layout"></select></label>
+<fieldset><legend>People</legend><label>Find <input id="assign-find" type="search" autocomplete="off" spellcheck="false" placeholder="Name or user ID"></label>
+<ul id="assign-people" class="list assign-people" aria-label="People"></ul><p id="assign-count" class="note" role="status"></p></fieldset>
+<p class="note">Each person's page as it is now is kept, so each change can be put back.</p>
+<div id="assign-preview" class="preview" role="status" hidden></div>
+<p id="assign-error" class="kt-error" role="alert"></p>
+<div class="kt-buttons"><button id="assign-go" type="button">Review</button><button id="assign-cancel" class="secondary" type="button">Cancel</button></div></dialog>
+<dialog id="publish-dialog" class="kt-dialog" aria-labelledby="publish-title"><h2 id="publish-title"></h2>
+<p id="publish-lead"></p>
+<label id="publish-name-field">Layout name <input id="publish-name" autocomplete="off" spellcheck="false" maxlength="50"></label>
+<label>Security code <input id="publish-code" autocomplete="off" spellcheck="false"></label>
+<div id="publish-who" class="preview" role="status" hidden></div>
+<p id="publish-error" class="kt-error" role="alert"></p>
+<div class="kt-buttons"><button id="publish-go" type="button"></button><button id="publish-cancel" class="secondary" type="button">Cancel</button></div></dialog>
+<dialog id="ask-dialog" class="kt-dialog" aria-labelledby="ask-title" aria-describedby="ask-text"><h2 id="ask-title"></h2>
+<p id="ask-text"></p>
+<div class="kt-buttons"><button id="ask-go" type="button"></button><button id="ask-cancel" class="secondary" type="button" autofocus>Cancel</button></div></dialog>
+<dialog id="kt-dialog" class="kt-dialog" aria-label="Tile settings"></dialog>
+<dialog id="about-dialog" class="kt-dialog" aria-labelledby="about-title"><h2 id="about-title">About Home Tiles</h2><div id="about-facts"><!--INLAY_ABOUT--></div><div class="kt-buttons"><button id="about-close" class="secondary" type="button">Close</button></div></dialog>
+</main><!--HOST_APP--></body></html>

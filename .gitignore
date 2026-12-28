@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.local/
+dist/
+# Points scratch and build output outside the checkout (scripts/scratch.mjs)
+.inlay-scratch
+
+
+__pycache__/
+*.pyc

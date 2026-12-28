@@ -1,0 +1,19 @@
+{
+  "name": "inlay",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-v2-host.mjs",
+    "build:lane": "node scripts/build-native-lane.mjs",
+    "build:reference": "node scripts/build-reference.mjs",
+    "build:hybrid": "node scripts/build-hybrid-view.mjs && node scripts/build-hybrid.mjs",
+    "build:hybrid-view": "node scripts/build-hybrid-view.mjs",
+    "build:example": "node examples/hello-inlay/build.mjs",
+    "build:providers": "node providers/build.mjs --output dist/providers"
+  }
+}

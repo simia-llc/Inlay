@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="dsBAQReport">
+      <DataSourceReference>/reports/SharedReportDataSource</DataSourceReference>
+      <rd:SecurityType>Windows</rd:SecurityType>
+      <rd:DataSourceID>1ed93a68-0c7e-4d84-99b8-c087ac35ea54</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Company">
+      <Query>
+        <DataSourceName>dsBAQReport</DataSourceName>
+        <CommandText>="SELECT RptLanguageID,Company,Name FROM Company_" + Parameters!TableGuid.Value</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="RptLanguageID">
+          <DataField>RptLanguageID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Company">
+          <DataField>Company</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="RptLabels">
+      <Query>
+        <DataSourceName>dsBAQReport</DataSourceName>
+        <CommandText>="SELECT [RptLanguageID],[DecimalsGeneral],[DecimalsPrice],[DecimalsCost],[GlbDecimalsGeneral],[GlbDecimalsPrice],[GlbDecimalsCost],[RptLiteralsPage],[RptLiteralsTime],[RptLiteralsUser],[RptLiteralsDate],[Company],[Name],[Calculated_Message] FROM dbo.[RptLabels_" + Parameters!TableGuid.Value + "]"</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="RptLanguageID">
+          <DataField>RptLanguageID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsGeneral">
+          <DataField>DecimalsGeneral</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsPrice">
+          <DataField>DecimalsPrice</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsCost">
+          <DataField>DecimalsCost</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsGeneral">
+          <DataField>GlbDecimalsGeneral</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsPrice">
+          <DataField>GlbDecimalsPrice</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsCost">
+          <DataField>GlbDecimalsCost</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptLiteralsPage">
+          <DataField>RptLiteralsPage</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptLiteralsTime">
+          <DataField>RptLiteralsTime</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptLiteralsUser">
+          <DataField>RptLiteralsUser</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptLiteralsDate">
+          <DataField>RptLiteralsDate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Company">
+          <DataField>Company</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Calculated_Message">
+          <DataField>Calculated_Message</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="BAQReportParameter">
+      <Query>
+        <DataSourceName>dsBAQReport</DataSourceName>
+        <CommandText>="SELECT [RptLanguageID],[AgentCompareString],[ArchiveCode],[AttachmentType],[AutoAction],[BAQID],[BAQRptID],[CompanyExecutionTime],[Character01],[Character02],[Character03],[Character04],[Character05],[Check01],[Check02],[Check03],[Check04],[Check05],[Check06],[Check07],[Check08],[Check09],[Check10],[Cur-Comp],[CUR-LANGID],[Cur-Plant],[Cur-TaskClientID],[Cur-WorkStationID],[Date01],[Date02],[Date03],[Date04],[Date05],[DateFormat],[DCD-USERID],[DecimalsCost],[DecimalsGeneral],[DecimalsPrice],[EMailBCC],[EMailBody],[EMailCC],[EMailTo],[FaxNumber],[FaxSubject],[FaxTo],[Filter2],[GlbDecimalsCost],[GlbDecimalsGeneral],[GlbDecimalsPrice],[Number01],[Number02],[Number03],[Number04],[Number05],[NumericFormat],[Option01],[Option02],[Option03],[Option04],[Option05],[Option06],[Option07],[Option08],[Option09],[Option10],[PrinterName],[PrintReportParameters],[ProcessCompany],[ProcessID],[ProcessSystemCode],[ProcessTaskNum],[RecurringTask],[ReportCultureCode],[ReportCurrencyCode],[ReportID],[ReportStyleNum],[ReportTitle],[RptFileType],[RptPageSettings],[RptPrinterSettings],[RptVersion],[SortBy],[SortFields],[SSRSEnableRouting],[SSRSRenderFormat],[Summary],[TaskNote],[UIXml],[UserID],[WorkstationID] FROM dbo.[BAQReportParameter_" + Parameters!TableGuid.Value + "]"</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="RptLanguageID">
+          <DataField>RptLanguageID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AgentCompareString">
+          <DataField>AgentCompareString</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ArchiveCode">
+          <DataField>ArchiveCode</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="AttachmentType">
+          <DataField>AttachmentType</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AutoAction">
+          <DataField>AutoAction</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BAQID">
+          <DataField>BAQID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BAQRptID">
+          <DataField>BAQRptID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CompanyExecutionTime">
+          <DataField>CompanyExecutionTime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Character01">
+          <DataField>Character01</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Character02">
+          <DataField>Character02</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Character03">
+          <DataField>Character03</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Character04">
+          <DataField>Character04</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Character05">
+          <DataField>Character05</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Check01">
+          <DataField>Check01</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check02">
+          <DataField>Check02</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check03">
+          <DataField>Check03</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check04">
+          <DataField>Check04</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check05">
+          <DataField>Check05</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check06">
+          <DataField>Check06</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check07">
+          <DataField>Check07</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check08">
+          <DataField>Check08</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check09">
+          <DataField>Check09</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Check10">
+          <DataField>Check10</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="Cur_Comp">
+          <DataField>Cur-Comp</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CUR_LANGID">
+          <DataField>CUR-LANGID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Cur_Plant">
+          <DataField>Cur-Plant</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Cur_TaskClientID">
+          <DataField>Cur-TaskClientID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Cur_WorkStationID">
+          <DataField>Cur-WorkStationID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Date01">
+          <DataField>Date01</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Date02">
+          <DataField>Date02</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Date03">
+          <DataField>Date03</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Date04">
+          <DataField>Date04</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Date05">
+          <DataField>Date05</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="DateFormat">
+          <DataField>DateFormat</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DCD_USERID">
+          <DataField>DCD-USERID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsCost">
+          <DataField>DecimalsCost</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsGeneral">
+          <DataField>DecimalsGeneral</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="DecimalsPrice">
+          <DataField>DecimalsPrice</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="EMailBCC">
+          <DataField>EMailBCC</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EMailBody">
+          <DataField>EMailBody</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EMailCC">
+          <DataField>EMailCC</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EMailTo">
+          <DataField>EMailTo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FaxNumber">
+          <DataField>FaxNumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FaxSubject">
+          <DataField>FaxSubject</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FaxTo">
+          <DataField>FaxTo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Filter2">
+          <DataField>Filter2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsCost">
+          <DataField>GlbDecimalsCost</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsGeneral">
+          <DataField>GlbDecimalsGeneral</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="GlbDecimalsPrice">
+          <DataField>GlbDecimalsPrice</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Number01">
+          <DataField>Number01</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="Number02">
+          <DataField>Number02</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="Number03">
+          <DataField>Number03</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="Number04">
+          <DataField>Number04</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="Number05">
+          <DataField>Number05</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="NumericFormat">
+          <DataField>NumericFormat</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option01">
+          <DataField>Option01</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option02">
+          <DataField>Option02</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option03">
+          <DataField>Option03</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option04">
+          <DataField>Option04</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option05">
+          <DataField>Option05</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option06">
+          <DataField>Option06</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option07">
+          <DataField>Option07</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option08">
+          <DataField>Option08</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option09">
+          <DataField>Option09</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Option10">
+          <DataField>Option10</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PrinterName">
+          <DataField>PrinterName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PrintReportParameters">
+          <DataField>PrintReportParameters</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="ProcessCompany">
+          <DataField>ProcessCompany</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProcessID">
+          <DataField>ProcessID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProcessSystemCode">
+          <DataField>ProcessSystemCode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ProcessTaskNum">
+          <DataField>ProcessTaskNum</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="RecurringTask">
+          <DataField>RecurringTask</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="ReportCultureCode">
+          <DataField>ReportCultureCode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ReportCurrencyCode">
+          <DataField>ReportCurrencyCode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ReportID">
+          <DataField>ReportID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ReportStyleNum">
+          <DataField>ReportStyleNum</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="ReportTitle">
+          <DataField>ReportTitle</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptFileType">
+          <DataField>RptFileType</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptPageSettings">
+          <DataField>RptPageSettings</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptPrinterSettings">
+          <DataField>RptPrinterSettings</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="RptVersion">
+          <DataField>RptVersion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="SortBy">
+          <DataField>SortBy</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="SortFields">
+          <DataField>SortFields</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="SSRSEnableRouting">
+          <DataField>SSRSEnableRouting</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="SSRSRenderFormat">
+          <DataField>SSRSRenderFormat</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Summary">
+          <DataField>Summary</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="TaskNote">
+          <DataField>TaskNote</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="UIXml">
+          <DataField>UIXml</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="UserID">
+          <DataField>UserID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="WorkstationID">
+          <DataField>WorkstationID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="BAQReportResult">
+      <Query>
+        <DataSourceName>dsBAQReport</DataSourceName>
+        <CommandText>="SELECT [Calculated_Message] FROM dbo.[BAQReportResult_" + Parameters!TableGuid.Value + "]"</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <Fields>
+        <Field Name="Calculated_Message">
+          <DataField>Calculated_Message</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections><ReportSection><Body><ReportItems><Textbox Name="Title"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>Inlay installation check</Value><Style><FontFamily>Arial</FontFamily><FontSize>20pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0in</Top><Left>0in</Left><Height>0.4in</Height><Width>7in</Width><Style><Border><Style>None</Style></Border></Style></Textbox><Textbox Name="Result"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Calculated_Message.Value, "BAQReportResult")</Value><Style><FontFamily>Arial</FontFamily><FontSize>14pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.65in</Top><Left>0in</Left><Height>0.4in</Height><Width>7in</Width><Style><Border><Style>None</Style></Border></Style></Textbox><Textbox Name="Scope"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>Synthetic BAQ report. No business records used.</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>1.25in</Top><Left>0in</Left><Height>0.4in</Height><Width>7in</Width><Style><Border><Style>None</Style></Border></Style></Textbox></ReportItems><Height>1.8in</Height><Style /></Body><Width>7.5in</Width><Page><PageHeight>11in</PageHeight><PageWidth>8.5in</PageWidth><LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin><Style /></Page></ReportSection></ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="TableGuid">
+      <DataType>String</DataType>
+      <Prompt>TableGuid</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Shared Function FindFilter(filter2Value As String, filterName As String) As String
+        Dim filterValue As String = String.Empty
+
+        If (filter2Value.ToLower().Contains("&lt;" + filterName.ToLower() + "&gt;")) Then
+
+            Dim startPos As Integer = filter2Value.ToLower().IndexOf("&lt;" + filterName.ToLower() + "&gt;")
+            startPos = startPos + filterName.Length + 2
+            Dim endPos As Integer = filter2Value.ToLower().IndexOf("&lt;/" + filterName.ToLower() + "&gt;")
+            Dim charCount As Integer = endPos - startPos
+            If (charCount &gt; 0 And filter2Value.Length &gt; startPos + charCount) Then
+
+                filterValue = filter2Value.Substring(startPos, charCount)
+
+            End If
+
+        End If
+
+        Return filterValue
+
+    End Function
+</Code>
+  <Language>=User!Language</Language>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>4af4a427-091b-4f28-a95d-fbd974144a38</rd:ReportID>
+</Report>

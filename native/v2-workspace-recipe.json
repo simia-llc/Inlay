@@ -1,0 +1,119 @@
+{
+  "layout": {
+    "$schema": "https://schemas.developer.epicor.com/schemas/v3.0/layout.json",
+    "contentVersion": "3.0",
+    "imports": [],
+    "layout": {
+      "name": "InlayWorkspaceTemplate",
+      "guid": "4bb9d49e-01ef-43b4-9c3b-b602e6814173",
+      "caption": "Inlay workspace template",
+      "viewType": "Dashboard",
+      "pageType": "Responsive",
+      "namespace": "Ice.UIDbd.InlayWorkspaceTemplate",
+      "navigation": {
+        "pageCaption": "",
+        "tabId": "",
+        "enable": false,
+        "parentPage": null,
+        "epBinding": "",
+        "epBindingLevel": 0,
+        "epBindingPeerOrder": 0,
+        "dataSetId": ""
+      },
+      "components": [
+        {
+          "id": "labWork",
+          "sourceTypeId": "metafx-div",
+          "parentId": null,
+          "model": {
+            "id": "labWork",
+            "guid": "3fcbcd93-13d1-4263-8f3b-b58abb298ef8",
+            "columns": 2
+          },
+          "mode": "A"
+        },
+        {
+          "id": "labRenderCol",
+          "sourceTypeId": "metafx-col",
+          "parentId": "labWork",
+          "model": {
+            "id": "labRenderCol",
+            "guid": "5528a2f8-2db3-4a1d-9194-6a3aab37abee",
+            "flexBasis": "66%"
+          },
+          "mode": "A"
+        },
+        {
+          "id": "labEditor",
+          "sourceTypeId": "erp-rich-text-editor",
+          "parentId": "labRenderCol",
+          "model": {
+            "id": "labEditor",
+            "guid": "0ad64872-4b1b-492f-b1e9-4b49c903536e",
+            "epBinding": "RichLab.Html",
+            "height": 780,
+            "readonly": false,
+            "showAllToolbarItems": true,
+            "showAllToolbar": true,
+            "hideToolBar": false,
+            "capWidth": false
+          },
+          "mode": "A"
+        }
+      ]
+    }
+  },
+  "dataviews": {
+    "$schema": "https://schemas.developer.epicor.com/schemas/v4.0/dataviews.json",
+    "contentVersion": "4.0",
+    "imports": [],
+    "dataviews": [
+      {
+        "id": "RichLab",
+        "table": "RichLabTable",
+        "datasetId": "RichLabDS",
+        "additionalColumns": [
+          {
+            "columnName": "Html",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Source",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Original",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Title",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Note",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Status",
+            "datatype": "string"
+          },
+          {
+            "columnName": "Progress",
+            "datatype": "string"
+          }
+        ],
+        "tools": {
+          "new": {
+            "text": "",
+            "hidden": true
+          },
+          "delete": {
+            "text": "",
+            "hidden": true
+          }
+        },
+        "mode": "U"
+      }
+    ]
+  }
+}

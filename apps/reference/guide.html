@@ -1,0 +1,42 @@
+<div class="guide-content">
+<h2>How Inlay fits a native dashboard</h2>
+<p>Epicor owns the transaction, toolbar, DataViews, event rules, validation and persistence. Inlay mounts HTML apps into named Website widgets. One dashboard can have several regions; each region has its own app instance, connection, subscriptions and loading state. The regions share the dashboard’s native transaction.</p>
+<pre>{ regions: [
+  { id: 'summary-chart', widgetId: 'inlaySummaryChart', appId: 'inlay-hybrid-demo',
+    configuration: { role: 'chart', dataView: 'DemoSummary', selectionEvent: 'DemoCategorySelected' } },
+  { id: 'detail-grid', widgetId: 'inlayDetailGrid', appId: 'inlay-hybrid-demo',
+    configuration: { role: 'grid', dataView: 'DemoDetails', saveEvent: 'SaveDemo' } }
+] }</pre>
+<p>Use one configuration entry per widget. Region IDs and widget IDs must be unique inside that dashboard. Resolve the exact Website control from the supplied transaction’s native component registry, then pass its enclosing view root to bootstrap. A second dashboard may reuse those names because its transaction and view root are distinct. Region configuration shallowly overrides installed app configuration; package identity and backend bindings remain separate. Launching another app from a region replaces only that region.</p>
+<h2>Native workflow recipes</h2>
+<ol>
+<li><strong>Native filter to HTML:</strong> let an App Studio event update the native DataView. The hosted app observes the DataView change, reads the current rows again, and ignores a response if a newer refresh started.</li>
+<li><strong>HTML selection to native and sibling:</strong> use a native DataView method or broadcast a named native event. A native rule updates selection; other regions observe that native state. Compare old and new values to prevent echo loops.</li>
+<li><strong>Editable grid:</strong> carry stable row keys through sorting and filtering. Route edits through the app’s native mutation and validation actions. Show native errors, dirty state, save and cancel. The rows in a DataView are not necessarily the full query result.</li>
+<li><strong>Competing native UI actions:</strong> coordinate searches or actions that write shared actionResult/searchResult fields. Independent BO and Function reads can remain concurrent.</li>
+</ol>
+<h2>Bridge calls</h2>
+<pre>const epicor = await inlay.ready();
+const config = await inlay.application.configuration();
+const region = await inlay.application.region();
+const view = epicor.dataViews.get(config.dataView);
+const stop = await view.observe('onColumnChangeCompleted', [], refresh, reportError,
+  { pick: ['column', 'row', 'value', 'oldValue', 'cancelled'] });
+const rows = await view.read('data');
+await epicor.events.broadcast(config.selectionEvent, { key: selectedKey });
+// Release stop() on app replacement or disconnect.</pre>
+<p>Use the narrow result-slot lease around a native search and its result reads. The lease belongs to the dashboard transaction and is released when the callback completes or its region closes:</p>
+<pre>const selected = await epicor.workflows.withNativeResultSlots(async () =&gt; {
+  await epicor.services.get('MetaFxTransactionService').call('set', 'actionResult.searchCancelled', false);
+  await epicor.services.get('MetaFxEventManagementService').call('executeEvent', searchEvent);
+  const cancelled = await epicor.dataViews.get('actionResult').call('get', 'searchCancelled');
+  return cancelled ? null : epicor.dataViews.get('searchResult').read('curDataRow');
+});
+// From an app: inlayHost.services.call('app.launch', { appId: 'another-app', configuration: {} });
+// Close only this region: inlayHost.services.call('app.region.close');</pre>
+<h2>Diagnostics</h2>
+<p>The console viewer below has two independent scopes. Host window records can include any component using the window where Inlay runs. Current hosted app records come from this iframe only. Each scope starts when selected, has its own Start, Stop, Clear and Export session, and is off by default. A record contains source, method, time, sequence, bounded argument snapshots and drop information. Pass an optional <code>onError</code> callback to report delivery failure; that failure stops the affected capture. Clear affects this viewer only. No records go to a server automatically.</p>
+<p>Capture does not read earlier Chrome history, automatically enable Epicor debug mode, follow other frames, or guarantee secret redaction. Epicor debug calls suppressed before reaching console cannot be captured. A library that saved a bound console function before capture may bypass the wrapper. Browser DevTools remains useful for broader tracing.</p>
+<h2>Limits and proof</h2>
+<p>These examples run with your Epicor permissions. Generic bridge calls do not imply that any business edit is safe or that one save action fits every BO. The sample edit exercise shows the wiring only. Use a development environment, read the record again in Epicor to confirm each save, and test with an ordinary user role before giving an app to users. Check each further environment the same way.</p>
+</div>

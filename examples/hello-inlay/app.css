@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101b2b; color: #e8eef7; }
+body { margin: 0; }
+main { padding: clamp(1rem, 3vw, 2rem); max-width: 64rem; }
+h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+p { max-width: 65ch; }
+button { font: inherit; padding: .55rem .9rem; border: 1px solid #6fa8eb; border-radius: .35rem; background: #1a4a7a; color: white; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible { outline: 3px solid #98c7ff; outline-offset: 3px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }

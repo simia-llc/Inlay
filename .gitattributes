@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.cs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.md text eol=lf
+*.baq binary
+*.accdb binary
+*.mdb binary
+*.zip binary
+*.png binary
+vendor/** -text -eol whitespace=cr-at-eol

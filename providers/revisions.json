@@ -1,0 +1,30 @@
+{
+  "note": "The revision each shared component package is published under, and the content each one has under it. revision is the common one; a component whose content changed has its own entry under revisions (1.0.0-build.2, then -build.3 and so on): Inlay refuses to store a revision again with different bytes. Applications shows a -build.N revision as its version (1.0.0); Inspect shows the full revision.",
+  "revision": "1.0.0",
+  "revisions": {
+    "html": "1.0.0-build.2",
+    "monaco": "1.0.0-build.2"
+  },
+  "artifactDigests": {
+    "axe": "55fd0666df4bd8eeab39768b241cb26d6a95a611fe50b5e76f20f8a0d105785a",
+    "html": "b23f4f3933ea121c9ffee8eb0383743740aedf8856aeda6ef81c773cd1e3a0db",
+    "monaco": "3699dacf7379ce4ab98c34dc2f466afd143d1501af1f5093b3d7b36b3d4a9c28",
+    "about": "64b0c2de639d213445f034b9e755d672b190fdcf588956cabfd3e2a100be7b79"
+  },
+  "external": {
+    "charts": {
+      "appId": "inlay-provider-charts",
+      "revision": "1.3.4",
+      "sha256": "d41efd39519a79c8f26822d41d819a9f1bbcad6b6f5ab9483cec33744cc285bd",
+      "byteLength": 16108863,
+      "source": "InlayCharts 7d96bf6, scripts/build.mjs"
+    },
+    "three": {
+      "appId": "inlay-provider-three",
+      "revision": "1.0.3",
+      "sha256": "3180116f486a987c489e59f584ec807fbf13aa0ae430d37973f0a9ace8fd9116",
+      "byteLength": 233047,
+      "source": "InlayThree release 1.0.3, built 2026-12-14 (artifact digest 52b260d742574831401ca799fc1a14f4445b946732df1966547a97d868789e58)"
+    }
+  }
+}
