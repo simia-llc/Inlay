@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simia-llc.ai/schemas/inlay-charts/1/chart-definition.schema.json",
+  "title": "Inlay saved chart definition (inlay/chart-definition/1)",
+  "description": "A chart kept as plain JSON: its spec without data, the recipe that made it, and the app's own reference to where the data comes from.",
+  "type": "object",
+  "required": [
+    "format",
+    "id",
+    "spec"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "inlay/chart-definition/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$",
+      "description": "A stable id for the chart, unique where the app keeps its definitions. No spaces at either end."
+    },
+    "title": {
+      "type": "string",
+      "description": "A name for the chart; the spec's own title wins when both are set."
+    },
+    "description": {
+      "type": "string",
+      "description": "A note about the chart, for people choosing between definitions."
+    },
+    "spec": {
+      "description": "A full chart spec without data. It always wins: it is drawn as stored, never rebuilt from the template.",
+      "allOf": [
+        {
+          "$ref": "chart-spec.schema.json"
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "data"
+            ]
+          },
+          {
+            "required": [
+              "datasets"
+            ]
+          },
+          {
+            "required": [
+              "advanced"
+            ]
+          }
+        ]
+      }
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "description": "The recipe that made the spec, so a builder can reopen its options.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$",
+          "description": "The recipe name. No spaces at either end."
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "options": {
+          "type": "object",
+          "description": "The recipe options, without data."
+        }
+      }
+    },
+    "source": {
+      "description": "Where the app gets the rows (a query name and its parameters, for example). The provider stores it and never reads it."
+    }
+  }
+}

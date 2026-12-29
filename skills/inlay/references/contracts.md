@@ -25,7 +25,7 @@ inlay.application.state.read() / .write(state)   native document state; needs ca
 inlay.licence.get({ refresh }) / .keys()         licence status for display; the app's stored keys for its own check
 inlay.about.show(options)                        the shared About card (no declaration needed)
 inlay.ferry                                      Ferry storage and transfer; returns { ok, value } or { ok: false, error }
-inlay.client                                     shared providers (editor, accessibility, html) and helpers
+inlay.client                                     shared providers (editor, accessibility, html, charts) and helpers
 inlay.local                                      local bridge: hello, supports, call, subscribe (absent on old builds)
 inlay.transport.get() / .configure(value)        transfer chunk preferences
 inlay.diagnostics                                captureConsole, exportConsoleRecords, responses, forgetResponse, recoverResponse

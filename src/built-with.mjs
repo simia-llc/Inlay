@@ -23,13 +23,15 @@ export const UNRECORDED_BUILD_TEXT = 'Built with an Inlay that did not record it
 // The Inspect notice for a stored version: builtWith is the version's inlay.builtWith (undefined when it recorded
 // none), release the running Inlay's build stamp { version }, the release version such as 1.0.0. Versions are
 // compared, not commits: a release build stamps a build ID instead of its commit, and the commit is provenance for
-// Simia Setup's bundle check. '' when there is nothing to say: the same version, or a running Inlay whose stamp holds
-// no version.
+// Simia Setup's bundle check. Releases that differ only in the last number (1.1.0 and 1.1.1) hold fixes, not SDK or
+// package-format changes, so they count as the same; a pre-release such as 1.1.0-dev.3 never does. '' when there is nothing to say: the same version, or a running
+// Inlay whose stamp holds no version.
 // resources: a resource package (shared provider) that recorded nothing gets no notice; one that recorded a build is
 // compared like an app. appId: one of OWN_APPS that recorded nothing gets no notice either.
 export function builtWithNotice(builtWith, release, { resources = false, appId = '' } = {}) {
   if (!builtWith || typeof builtWith.sdk !== 'string') return resources || OWN_APPS.includes(appId) ? '' : UNRECORDED_BUILD_TEXT;
   const running = typeof release?.version === 'string' ? release.version : '';
-  if (!BUILT_WITH_SDK.test(running) || builtWith.sdk === running) return '';
+  const line = version => /^\d+\.\d+\.\d+$/.test(version) ? version.slice(0, version.lastIndexOf('.')) : version;
+  if (!BUILT_WITH_SDK.test(running) || line(builtWith.sdk) === line(running)) return '';
   return `Built with Inlay ${builtWith.sdk}; this system runs Inlay ${running}. Ask the app's publisher for a build on this Inlay.`;
 }

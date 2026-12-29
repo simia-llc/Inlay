@@ -18,6 +18,7 @@ The pages below are the technical reference.
 - Read [Update Inlay](docs/INSTALL.md) to upgrade or roll back with Simia Setup.
 - Read [Application development](docs/APPLICATIONS.md) to create an app.
 - Read [SDK reference](docs/SDK.md) for native calls and host services.
+- Read [Charts](docs/CHARTS.md), [3D views](docs/3D-VIEWS.md) and [Diagrams](docs/DIAGRAMS.md) to use the chart library, three.js and Nexus. Their helpers and types are in `sdk/helpers/`.
 - Read [Home tiles](docs/HOME-TILES.md) to offer tiles for the Kinetic Home page.
 - Read [Native host API](docs/HOST-API.md) for lifecycle, navigation, commands, preferences, theme, drafts, diagnostics and shared providers.
 - Read [Host hand-off](docs/HOST-HANDOFF.md) and [Local bridge](docs/LOCAL-BRIDGE.md) to run Inlay apps in a desktop shell or browser extension that adds local powers.
@@ -56,7 +57,7 @@ Shared dependencies and retained application data remain separate.
 
 ## Shared providers
 
-Inlay ships five shared provider packages: Monaco (code editor), axe-core (accessibility checks), DOMPurify (HTML sanitizing), Apache ECharts (charts) and three.js (3D scenes), plus `inlay-about`, the About card's media.
+Inlay ships six shared provider packages: Monaco (code editor), axe-core (accessibility checks), DOMPurify (HTML sanitizing), Apache ECharts (charts), three.js (3D scenes) and Nexus (diagrams), plus `inlay-about`, the About card's media.
 Build them from `providers/`.
 Install them in every environment that runs Inlay, because installed apps can depend on them.
 

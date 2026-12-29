@@ -42,7 +42,7 @@ Func<byte[],object,string> queryNativeSnapshot=(content,dataset)=>hash(System.Te
     new JObject{["query"]=JToken.FromObject(dataset),["bpm"]=queryBpmRows(content)}
 ).ToString(Newtonsoft.Json.Formatting.None)));
 Action<byte[],string,string,string> restoreQueryBpm=(content,sourceCompany,logical,target)=>{
-    var sourceRows=queryBpmRows(content);string from="Ice."+sourceCompany+"/"+logical+".",to="Ice."+Session.CompanyID+"/"+target+".";
+    var sourceRows=queryBpmRows(content);string from="Ice."+queryObject(sourceCompany,logical)+".",to="Ice."+queryObject(Session.CompanyID,target)+".";
     Func<JObject,JObject> bind=original=>{
         var row=(JObject)original.DeepClone();row.Remove("table");
         string method=(string)row["BpMethodCode"];
@@ -50,7 +50,7 @@ Action<byte[],string,string,string> restoreQueryBpm=(content,sourceCompany,logic
             throw new Ice.BLException("UBAQ repair contains a foreign method.");
         row["BpMethodCode"]=to+method.Substring(from.Length);
         if(row["Company"]!=null)row["Company"]=Session.CompanyID;
-        if(row["BusinessObject"]!=null)row["BusinessObject"]=Session.CompanyID+"/"+target;
+        if(row["BusinessObject"]!=null)row["BusinessObject"]=queryObject(Session.CompanyID,target);
         if(row["VisibilityScope"]!=null)row["VisibilityScope"]=2;
         if(!string.IsNullOrEmpty((string)row["TypeInfo"])){
             var info=JObject.Parse((string)row["TypeInfo"]);

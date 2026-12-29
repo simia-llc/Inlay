@@ -872,16 +872,17 @@ Use a time zone name the system's schedule service accepts; local validation can
 
 With the starter kit, switch providers on in `inlay-app.json` (`charts`, `three`, `nexus`, `monaco`, `html`, `axe`; see [Getting started](GETTING-STARTED.md#4-make-it-yours)). This section explains the declarations the kit writes, for apps with a build of their own.
 
-Inlay installs five shared resource packages on every system: `inlay-provider-monaco` (Monaco code editor), `inlay-provider-axe` (axe accessibility checks), `inlay-provider-html` (DOMPurify HTML sanitizing), `inlay-provider-charts` (Apache ECharts charts and maps, through `inlay.client.charts.acquire`) and `inlay-provider-three` (three.js 3D scenes; the starter kit's `addThree` declares it). Use them instead of bundling your own copy.
+Inlay installs six shared resource packages on every system: `inlay-provider-monaco` (Monaco code editor), `inlay-provider-axe` (axe accessibility checks), `inlay-provider-html` (DOMPurify HTML sanitizing), `inlay-provider-charts` (Apache ECharts charts and maps), `inlay-provider-three` (three.js 3D scenes) and `inlay-provider-nexus` (Nexus diagrams of linked things). Use them instead of bundling your own copy.
 
-Nexus (`inlay-provider-nexus`, contract `inlay/nexus/1`) draws interactive diagrams of linked things. It is a shared provider of the same kind, published by its own project and not installed with Inlay: an administrator installs and activates its package. Declare it like the others, with the fields its helper checks:
+Charts, 3D views and diagrams have guides of their own:
 
-```js
-built.manifest.packages.nexus = { appId: 'inlay-provider-nexus', selection: 'active', optional: true };
-built.manifest.providers.nexus = { source: 'shared', alias: 'nexus', root: '/', selection: 'active', id: 'nexus', profile: 'standard', contract: 'inlay/nexus/1' };
-```
+| Guide | Acquire with | Copy into your app |
+|---|---|---|
+| [Charts](CHARTS.md) | `await inlay.client.charts.acquire()` | nothing |
+| [3D views](3D-VIEWS.md) | `await globalThis.InlayThree.acquireThree(inlay)` | `sdk/helpers/three/inlay-three.js` |
+| [Diagrams](DIAGRAMS.md) | `await globalThis.InlayNexus.acquireNexus(inlay)` | `sdk/helpers/nexus/inlay-nexus.js` |
 
-Acquire it with the helper from the Nexus project, `acquireNexus(inlay)`. The handle it returns makes diagrams with `create(options)`, holds their stylesheet in `engine.css`, and is closed with `release()`.
+Charts, three.js and Nexus entries carry more fields than the others. `threeManifest()`, `nexusManifest()` and `chartsManifest()` in the helper modules (`sdk/helpers/*/*.mjs`) return the exact `packages` and `providers` entries. Nexus came with Inlay 1.1.2; on an older system an administrator installs it as a package of its own, so keep it optional if your app must run there.
 
 Declare each provider you use at the top level of the manifest, beside `inlay`:
 
@@ -903,7 +904,7 @@ Add these lines before `expandAppMenu` and the ZIP is written.
 - Acquiring a provider you did not declare fails with `PROVIDER_UNDECLARED`.
 - **Who may read a declared package:** anyone who passes your app's own access check. The administrator approved the dependency when activating your app, and a shared package cannot be opened on its own. The package's own access menu (`INLAY` for Inlay's providers) only decides who sees and manages it in Applications. So an app that ordinary users open can use Monaco for users who cannot open Applications.
 
-**Always use `selection: "active"` for Inlay's shared components:** `inlay-provider-monaco`, `inlay-provider-axe`, `inlay-provider-html`, `inlay-provider-charts`, `inlay-provider-three` and `inlay-about`. Each system runs one build of each, published with Inlay (Monaco and HTML `1.0.0-build.2`, axe and About `1.0.0`, charts `1.3.4`, three.js `1.0.3`; Applications shows a `-build` revision without that ending). Inlay refuses an app version that pins its own build instead: an exact `revision` on a `packages` alias for one of these packages, or an `artifactDigest` on a `source: "shared"` provider entry that uses such an alias. The refusal applies when the version is uploaded, installed or activated, with error code `SHARED_COMPONENT_PINNED` and this message for the administrator:
+**Always use `selection: "active"` for Inlay's shared components:** `inlay-provider-monaco`, `inlay-provider-axe`, `inlay-provider-html`, `inlay-provider-charts`, `inlay-provider-three`, `inlay-provider-nexus` and `inlay-about`. Each system runs one build of each, published with Inlay (Monaco and HTML `1.0.0-build.2`, axe and About `1.0.0`, charts `1.3.4`, three.js `1.0.3`, Nexus `1.2.1`; Applications shows a `-build` revision without that ending). Inlay refuses an app version that pins its own build of Monaco, axe, HTML, charts or About: an exact `revision` on a `packages` alias for one of those five packages, or an `artifactDigest` on a `source: "shared"` provider entry that uses such an alias. The refusal applies when the version is uploaded, installed or activated, with error code `SHARED_COMPONENT_PINNED` and this message for the administrator:
 
 > &lt;App name&gt; does not work with this version of Inlay because it was built for a different one. Get an updated &lt;App name&gt; from its publisher and install that.
 

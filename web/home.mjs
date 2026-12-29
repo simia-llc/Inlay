@@ -29,18 +29,11 @@ import { focusedElement, openAtTop } from './focus.mjs';
 import { askDiscard, closeGuard, watchUnsaved } from './unsaved.mjs';
 import { RECOVERY_INTRO, recoveryFacts, recoveryNext, recoveryResolved, recoveryState, recoveryTitle } from './recovery-view.mjs';
 import { diagnosticsText, recordPageError } from './diagnostics.mjs';
+import { recordingHost } from './recording-host.mjs';
 import { updateOffers } from './update-offer.mjs';
 // Every failed request this page makes is recorded for Copy diagnostics, wherever the page then shows it (the status
 // line, a dialog or a panel). The host object itself is unchanged; only service calls are observed.
-const host = recordingHost(globalThis.inlayHost), $ = id => document.getElementById(id);
-function recordingHost(real) {
-  if (!real?.services?.call) return real;
-  const call = (name, payload, options) => {
-    const note = error => { recordError(error?.message ?? String(error), name, error); throw error; };
-    try { return Promise.resolve(real.services.call(name, payload, options)).catch(note); } catch (error) { note(error); }
-  };
-  return Object.create(real, { services: { value: Object.create(real.services, { call: { value: call } }) } });
-}
+const host = recordingHost(globalThis.inlayHost, (...problem) => recordError(...problem)), $ = id => document.getElementById(id);
 attachThemeSwitch($('theme-toggle'));
 const activity = createActivityPanel($('activity'));
 let catalog, busy = false;

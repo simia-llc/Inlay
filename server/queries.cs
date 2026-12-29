@@ -17,6 +17,12 @@ try {
         using (var sha = System.Security.Cryptography.SHA256.Create())
             return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
     };
+    // The native name for the directives of a query: these characters of "Company/QueryID" become '_', and an ID that starts with
+    // neither a letter nor '_' gets '_' in front (company 100: _100/Orders).
+    Func<string,string,string> queryObject=(company,queryId)=>{
+        string id=new string((company+"/"+queryId).Select(c=>" \t.,;|=~@#%^&*+-<>?[](){}\"'`:!\\".IndexOf(c)>=0?'_':c).ToArray());
+        return id.Length>0&&(char.IsLetter(id[0])||id[0]=='_')?id:"_"+id;
+    };
     //#include query-fingerprint.cs
     Func<byte[], string, string, bool, string> queryBpmFingerprint = (packageBytes, company, queryId, requireCompiled) => {
         using (var zip = new System.IO.Compression.ZipArchive(new System.IO.MemoryStream(packageBytes), System.IO.Compression.ZipArchiveMode.Read)) {
@@ -41,14 +47,14 @@ try {
                 foreach (System.Xml.XmlNode field in node.ChildNodes)
                     if (field.NodeType == System.Xml.XmlNodeType.Element) row[field.LocalName] = field.InnerText;
                 var method = (string)row["BpMethodCode"] ?? "";
-                var prefix = "Ice." + company + "/" + queryId + ".";
+                var prefix = "Ice." + queryObject(company, queryId) + ".";
                 if ((string)row["Source"] != "DQ" || !method.StartsWith(prefix, StringComparison.Ordinal) || !new [] {
                     "GetList", "GetNew", "Update", "FieldUpdate", "FieldValidate", "RunCustomAction"
                 }.Contains(method.Substring(prefix.Length)))
                     throw new Ice.BLException("A UBAQ package may contain only its own native query methods.");
                 row["BpMethodCode"] = method.Substring(prefix.Length);
                 if (row["BusinessObject"] != null) {
-                    if ((string)row["BusinessObject"] != company + "/" + queryId)
+                    if ((string)row["BusinessObject"] != queryObject(company, queryId))
                         throw new Ice.BLException("UBAQ method identity mismatch.");
                     row["BusinessObject"] = "query";
                 }
@@ -213,8 +219,8 @@ try {
                 if(updatable)try{complete=bpmFingerprint(exportedBytes,Session.CompanyID,target)==expectedBpm;}catch(Ice.BLException){complete=false;}
                 if(updatable&&!complete){
                     var expectedRows=queryBpmRows(bytes);
-                    string targetPrefix="Ice."+Session.CompanyID+"/"+target+".",
-                        sourcePrefix="Ice."+sourceCompany+"/"+logical+".";
+                    string targetPrefix="Ice."+queryObject(Session.CompanyID,target)+".",
+                        sourcePrefix="Ice."+queryObject(sourceCompany,logical)+".";
                     foreach(var row in queryBpmRows(exportedBytes).OfType<JObject>()){
                         string method=(string)row["BpMethodCode"]??"";
                         if((string)row["Source"]!="DQ"

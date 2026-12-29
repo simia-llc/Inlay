@@ -46,7 +46,7 @@ A method in the JavaScript client does not prove that the server provider exists
 
 ## Shared providers
 
-Inlay ships five shared provider packages. Three are built from `providers/`; the charts and three.js packages are built by their own projects and pinned by size and SHA-256 under `external` in `providers/revisions.json`:
+Inlay ships six shared provider packages. Three are built from `providers/`; the charts, three.js and Nexus packages are built by their own projects and pinned by size and SHA-256 under `external` in `providers/revisions.json`:
 
 | Package | Upstream | License |
 | --- | --- | --- |
@@ -55,10 +55,11 @@ Inlay ships five shared provider packages. Three are built from `providers/`; th
 | inlay-provider-html | DOMPurify 3.5.1 | MPL-2.0 or Apache-2.0 |
 | inlay-provider-charts | Apache ECharts 6.1.0; 3D profile adds ECharts GL 2.1.0 and ClayGL 1.3.0 | Apache-2.0; BSD-3-Clause and BSD-2-Clause |
 | inlay-provider-three | three.js 0.187.0 | MIT |
+| inlay-provider-nexus | Nexus, by Simia LLC; no third-party code | Apache-2.0 |
 
-The charts package is at revision 1.3.4, 16,108,863 bytes. The third-party notices list its bundled parts and map data. The three.js package is at revision 1.0.3, 233,047 bytes.
+The charts package is at revision 1.3.5, 16,109,099 bytes. The third-party notices list its bundled parts and map data. The three.js package is at revision 1.0.4, 233,117 bytes. The Nexus package is at revision 1.2.2, 37,205 bytes.
 
-Each is published at revision 1.0.0, as is `inlay-about` (the About card's media).
+The others are published at revision 1.0.0, as is `inlay-about` (the About card's media).
 A package rebuilt with new content takes a build revision such as `1.0.0-build.2`; Applications shows it as 1.0.0.
 The html and Monaco packages are at `1.0.0-build.2` (DOMPurify 3.5.1, and Monaco's descriptor recording its own DOMPurify copy).
 

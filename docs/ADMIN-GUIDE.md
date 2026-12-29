@@ -193,7 +193,7 @@ App files are kept in the browser so apps open faster. **Browser cache** shows t
 
 ## Shared providers
 
-The **Resources** section lists the shared packages apps use but never open directly. Inlay ships six: a code editor (Monaco), accessibility checks (axe), HTML sanitizing (DOMPurify), charts (Apache ECharts), 3D scenes (three.js) and the About card's media. The charts package is about 16 MB, so its upload takes longer than the others. Keep them installed and active. Applications will not let you disable or delete a resource that an enabled app needs.
+The **Resources** section lists the shared packages apps use but never open directly. Inlay ships seven: a code editor (Monaco), accessibility checks (axe), HTML sanitizing (DOMPurify), charts (Apache ECharts), 3D scenes (three.js), diagrams (Nexus) and the About card's media. The charts package is about 16 MB, so its upload takes longer than the others. Keep them installed and active. Applications will not let you disable or delete a resource that an enabled app needs.
 
 ## Reference apps
 

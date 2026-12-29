@@ -138,7 +138,7 @@ Exceptions, console history and business rows are never added automatically. Res
 
 ## Shared providers
 
-Inlay ships five shared providers: Monaco (code editor), axe (accessibility), DOMPurify (HTML sanitizing), Apache ECharts (charts) and three.js (3D scenes). They are installed as resource packages in every environment that runs Inlay.
+Inlay ships six shared providers: Monaco (code editor), axe (accessibility), DOMPurify (HTML sanitizing), Apache ECharts (charts), three.js (3D scenes) and Nexus (diagrams). They are installed as resource packages in every environment that runs Inlay.
 
 ```js
 const editor = await inlay.client.editor.acquire({ provider: 'monaco' });

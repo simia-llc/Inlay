@@ -105,13 +105,13 @@ From a command line, `node <Inlay>/sdk/built-with.mjs <manifest.json> --inlay <I
 - The examples and the starter kit record it for you.
 - The Inlay checkout must be the top of its own Git repository, with no uncommitted changes to tracked files; otherwise the build stops, because no commit describes the source. A copy of Inlay without Git, or inside another repository, is refused. INLAY_GIT selects the Git executable.
 - Inlay's own apps (Inlay Reference, Hybrid Demo, Home Tiles) record nothing when built with a build ID, so a release rebuilds to the same bytes from any checkout of the same source.
-- At install, Applications checks the field's shape: exactly `commit` (40 lower-case hexadecimal characters) and `sdk` (a version such as 1.1.0). Inspect shows a notice when `sdk` differs from the running Inlay's version. The notice does not block activation.
+- At install, Applications checks the field's shape: exactly `commit` (40 lower-case hexadecimal characters) and `sdk` (a version such as 1.1.0). Inspect shows a notice when `sdk` differs from the running Inlay's version. Releases that differ only in the last number, such as 1.1.0 and 1.1.1, count as the same. The notice does not block activation.
 
 ## Build the shared providers
 
 ~~~text
 npm ci --ignore-scripts --prefix providers
-node providers/build.mjs --output dist/providers --charts-zip <inlay-provider-charts ZIP> --charts-receipt <its build-receipt.json> --three-zip <inlay-provider-three ZIP> --three-receipt <its build-receipt.json>
+node providers/build.mjs --output dist/providers --charts-zip <inlay-provider-charts ZIP> --charts-receipt <its build-receipt.json> --three-zip <inlay-provider-three ZIP> --three-receipt <its build-receipt.json> --nexus-zip <inlay-provider-nexus ZIP> --nexus-receipt <its build receipt>
 ~~~
 
 The first command installs the locked provider dependencies from npm.
@@ -119,7 +119,7 @@ The builder writes one ZIP and one unpacked folder for each provider, and a buil
 It builds monaco, axe, html and about (the About card's media) from `providers/`. Use `--provider <name>` to build one.
 Each revision includes a digest of the provider contents.
 
-The charts and three.js providers are built by their own projects. The builder copies each ZIP in (as `charts.zip` and `three.zip`) after checking it against the size and SHA-256 pinned under `external` in `providers/revisions.json`, and adds its receipt entry. A full build without `--charts-zip`, `--charts-receipt`, `--three-zip` and `--three-receipt` stops, so a release folder cannot leave either out. With npm, pass them after `--`: `npm run build:providers -- --charts-zip <ZIP> --charts-receipt <receipt> --three-zip <ZIP> --three-receipt <receipt>`.
+The charts, three.js and Nexus providers are built by their own projects. The builder copies each ZIP in (as `charts.zip`, `three.zip` and `nexus.zip`) after checking it against the size and SHA-256 pinned under `external` in `providers/revisions.json`, and adds its receipt entry. A full build without the ZIP and receipt of each one stops, so a release folder cannot leave any out. With npm, pass them after `--`: `npm run build:providers -- --charts-zip <ZIP> --charts-receipt <receipt> --three-zip <ZIP> --three-receipt <receipt> --nexus-zip <ZIP> --nexus-receipt <receipt>`.
 
 ## Package scripts
 

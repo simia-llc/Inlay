@@ -23,7 +23,7 @@ Each built provider package contains the upstream license file.
 monaco-editor bundles its own copy of DOMPurify (3.4.15, MPL-2.0 or Apache-2.0).
 Monaco's ThirdPartyNotices.txt covers it.
 
-The charts provider (`inlay-provider-charts` 1.3.4) is built by its own project and copied into the release unchanged.
+The charts provider (`inlay-provider-charts` 1.3.5) is built by its own project and copied into the release unchanged.
 Each profile folder in it carries the license files listed here.
 
 | Package | Version | License | Notice in the built package |
@@ -45,6 +45,9 @@ The three.js provider (`inlay-provider-three` 1.0.3) is built by its own project
 | Package | Version | License | Notice in the built package |
 | --- | --- | --- | --- |
 | three | 0.187.0 | MIT | LICENSE-three.txt |
+
+The Nexus provider (`inlay-provider-nexus` 1.2.2) is built by its own project and copied into the release unchanged.
+It is Simia LLC's own work under the Apache License 2.0 and holds no third-party code; its NOTICE.txt says so.
 
 The provider build uses esbuild 0.28.2 (MIT).
 esbuild is a build tool and is not included in the provider packages.
